@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>mrimportado23 | Alta Perfumería Árabe e Importados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#08080a',
+                            900: '#0B0B0F',
+                            850: '#111117',
+                            800: '#16161E',
+                            700: '#22222E',
+                        },
+                        silver: {
+                            300: '#F1F5F9',
+                            400: '#D1D5DB',
+                            500: '#AEB7C2',
+                            600: '#737D89',
+                            700: '#4B5563',
+                        }
+                    },
+                    boxShadow: {
+                        'silver-glow': '0 0 25px -5px rgba(192, 200, 210, 0.22)',
+                        'silver-subtle': '0 4px 20px -2px rgba(192, 200, 210, 0.10)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #060608; }
+        ::-webkit-scrollbar-thumb { background: #272734; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #AEB7C2; }
+        .silver-gradient-text {
+            background: linear-gradient(135deg, #F1F5F9 0%, #AEB7C2 50%, #737D89 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .product-studio-img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    </style>
+</head>
+<body class="bg-obsidian-950 text-zinc-100 font-sans antialiased selection:bg-silver-500 selection:text-obsidian-950 min-h-screen flex flex-col">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-gradient-to-r from-obsidian-900 via-zinc-900 to-obsidian-900 border-b border-silver-500/20 text-xs py-2 px-4 text-center tracking-wider text-silver-300">
+        <span class="inline-flex items-center gap-2 font-medium">
+            <i class="fa-solid fa-crown text-silver-500"></i>
+            <span>ENVÍOS A TODO EL PAÍS • FRAGANCIAS 100% ORIGINALES SELLADAS • EST. 2023</span>
+            <i class="fa-solid fa-truck-fast text-silver-500 hidden sm:inline"></i>
+        </span>
+    </div>
+
+    <!-- Sticky Luxury Navbar -->
+    <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-xl border-b border-zinc-800/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-silver-400 to-silver-700 p-[1px] shadow-silver-subtle group-hover:shadow-silver-glow transition-all">
+                        <div class="w-full h-full bg-obsidian-950 rounded-xl flex items-center justify-center">
+                            <span class="font-serif font-bold text-silver-400 text-lg tracking-tighter">M23</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-wider silver-gradient-text leading-none">
+                            mrimportado23
+                        </h1>
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-zinc-400 mt-1">Perfumes Árabes e Importados</p>
+                    </div>
+                </a>
+
+                <div class="hidden md:flex flex-1 max-w-md mx-6">
+                    <div class="relative w-full">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
+                        <input 
+                            type="text" 
+                            id="desktopSearchInput"
+                            placeholder="Buscar perfume, marca (Lattafa, Armaf, Rasasi) o nota..." 
+                            class="w-full bg-obsidian-850 border border-zinc-800 focus:border-silver-500/70 rounded-full py-2.5 pl-11 pr-10 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-silver-500/20 transition-all"
+                        >
+                        <button id="clearDesktopSearch" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-silver-400">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button 
+                        onclick="openWhatsAppConfig()" 
+                        title="Configurar WhatsApp de recepción"
+                        class="p-2.5 rounded-xl bg-obsidian-850 border border-zinc-800 hover:border-silver-500/50 text-zinc-400 hover:text-silver-400 transition-all text-sm"
+                    >
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+
+                    <button 
+                        onclick="toggleCart(true)" 
+                        class="relative flex items-center gap-2.5 bg-gradient-to-r from-silver-600 to-silver-500 hover:from-silver-500 hover:to-silver-400 text-obsidian-950 font-semibold px-4 py-2.5 rounded-xl shadow-silver-subtle hover:shadow-silver-glow transition-all active:scale-95"
+                    >
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span class="hidden sm:inline text-sm">Mi Selección</span>
+                        <span id="cartBadgeCount" class="bg-obsidian-950 text-silver-400 text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
+                    <input 
+                        type="text" 
+                        id="mobileSearchInput"
+                        placeholder="Buscar perfume, marca o nota..." 
+                        class="w-full bg-obsidian-850 border border-zinc-800 focus:border-silver-500/70 rounded-full py-2.5 pl-11 pr-10 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none"
+                    >
+                    <button id="clearMobileSearch" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-silver-400">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="relative overflow-hidden border-b border-zinc-800/80 bg-obsidian-900">
+        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-silver-500/10 blur-[120px] rounded-full pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="text-center lg:text-left max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-silver-500/10 border border-silver-500/30 text-silver-400 text-xs font-medium tracking-widest uppercase mb-4">
+                        <span class="w-1.5 h-1.5 rounded-full bg-silver-400 animate-pulse"></span>
+                        Catálogo Exclusivo Argentina • Est. 2023
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+                        El Arte de la Perfumería <span class="silver-gradient-text">Árabe e Importada</span>
+                    </h2>
+                    <p class="mt-4 text-zinc-400 text-sm sm:text-base leading-relaxed">
+                        Explorá nuestra selección de perfumes árabes e importados. Encontrá fragancias para cada estilo y ocasión, con atención personalizada, precios en pesos argentinos y envíos a todo el país.
+                    </p>
+                    <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-zinc-300">
+                        <div class="flex items-center gap-2 bg-obsidian-850/90 border border-zinc-800 px-3.5 py-2 rounded-xl">
+                            <i class="fa-solid fa-certificate text-silver-400"></i>
+                            <span>100% Originales & Sellados</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-obsidian-850/90 border border-zinc-800 px-3.5 py-2 rounded-xl">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                            <span>Atención Personalizada</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-obsidian-850/90 border border-zinc-800 px-3.5 py-2 rounded-xl">
+                            <i class="fa-solid fa-box-open text-silver-400"></i>
+                            <span>Envíos a toda Argentina</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-auto grid grid-cols-2 gap-3 sm:gap-4 bg-obsidian-950/80 border border-silver-500/20 p-5 rounded-2xl backdrop-blur-md shadow-silver-subtle">
+                    <div class="text-center px-2 sm:px-4">
+                        <p class="font-serif text-xl sm:text-2xl font-bold text-silver-400">38 TOP</p>
+                        <p class="text-[11px] uppercase tracking-wider text-zinc-400 mt-1">Fragancias en catálogo</p>
+                    </div>
+                    <div class="text-center px-2 sm:px-4">
+                        <p class="font-serif text-2xl sm:text-3xl font-bold text-emerald-400">OFF</p>
+                        <p class="text-[11px] uppercase tracking-wider text-zinc-400 mt-1">Hasta 36%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter & Sort Controls Bar -->
+    <section class="sticky top-20 md:top-20 z-30 bg-obsidian-950/95 backdrop-blur-md border-b border-zinc-800/80 py-3.5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="filterContainer">
+                    <button onclick="setFilter('all')" data-filter="all" class="filter-btn active shrink-0 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all bg-silver-500 text-obsidian-950 shadow-silver-subtle">
+                        Todos
+                    </button>
+                    <button onclick="setFilter('Masculino')" data-filter="Masculino" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-medium tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-silver-500/40">
+                        <i class="fa-solid fa-mars mr-1.5 text-sky-400"></i>Masculino
+                    </button>
+                    <button onclick="setFilter('Femenino')" data-filter="Femenino" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-medium tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-silver-500/40">
+                        <i class="fa-solid fa-venus mr-1.5 text-rose-400"></i>Femenino
+                    </button>
+                    <button onclick="setFilter('Unisex')" data-filter="Unisex" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-medium tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-silver-500/40">
+                        <i class="fa-solid fa-venus-mars mr-1.5 text-silver-400"></i>Unisex
+                    </button>
+                    <span class="text-zinc-700 mx-1 hidden sm:inline">|</span>
+                    <button onclick="setFilter('Dulce/Gourmand')" data-filter="Dulce/Gourmand" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-medium tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-silver-500/40">
+                        <i class="fa-solid fa-candy-cane mr-1.5 text-zinc-300"></i>Dulce / Gourmand
+                    </button>
+                    <button onclick="setFilter('Fresco/Acuático')" data-filter="Fresco/Acuático" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-medium tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-silver-500/40">
+                        <i class="fa-solid fa-droplet mr-1.5 text-cyan-400"></i>Fresco / Acuático
+                    </button>
+                    <button onclick="setFilter('Amaderado/Especiado')" data-filter="Amaderado/Especiado" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-medium tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-silver-500/40">
+                        <i class="fa-solid fa-fire-flame-curved mr-1.5 text-zinc-300"></i>Amaderado / Especiado
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between lg:justify-end gap-3 shrink-0">
+                    <span id="resultsCountText" class="text-xs text-zinc-400 font-medium">Mostrando todos los perfumes</span>
+                    <select id="sortSelect" onchange="renderCatalog()" class="bg-obsidian-850 border border-zinc-800 text-zinc-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-silver-500">
+                        <option value="featured">Orden: Destacados</option>
+                        <option value="price-asc">Precio: Menor a Mayor</option>
+                        <option value="price-desc">Precio: Mayor a Menor</option>
+                        <option value="discount-desc">Mayor Descuento %</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Product Catalog Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <div id="emptyState" class="hidden text-center py-20 px-4 bg-obsidian-900/50 border border-zinc-800/80 rounded-3xl">
+            <div class="w-16 h-16 rounded-2xl bg-obsidian-850 border border-silver-500/30 flex items-center justify-center mx-auto mb-4 text-silver-400 text-2xl">
+                <i class="fa-solid fa-spray-can-sparkles"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-white">No encontramos fragancias con ese criterio</h3>
+            <p class="text-zinc-400 text-sm mt-2 max-w-md mx-auto">Probá buscando por otra nota olfativa o marca, o restablecé los filtros para ver todas las fragancias disponibles.</p>
+            <button onclick="resetFilters()" class="mt-6 px-6 py-2.5 rounded-xl bg-silver-500 text-obsidian-950 font-semibold text-sm hover:bg-silver-400 transition-all">
+                Ver Catálogo Completo
+            </button>
+        </div>
+
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian-900 border-t border-zinc-800/80 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                <div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-obsidian-950 border border-silver-500/50 flex items-center justify-center">
+                            <span class="font-serif font-bold text-silver-400 text-sm">M23</span>
+                        </div>
+                        <span class="font-serif text-xl font-bold silver-gradient-text">mrimportado23</span>
+                    </div>
+                    <p class="text-zinc-400 text-xs mt-3 leading-relaxed max-w-sm">
+                        Especialistas en alta perfumería árabe e importada en Argentina desde 2023. Selección exclusiva de Lattafa, Armaf, Rasasi, Afnan, Zimaya, Bharara, Moschino y Rayhaan.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row md:justify-center gap-4 text-xs text-zinc-400">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-shield-halved text-silver-500 text-base"></i>
+                        <span>Autenticidad Garantizada</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-truck text-silver-500 text-base"></i>
+                        <span>Correo Argentino / Andreani</span>
+                    </div>
+                </div>
+
+                <div class="md:text-right">
+                    <button onclick="openDirectWhatsApp()" class="inline-flex items-center gap-2.5 bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 px-5 py-2.5 rounded-xl text-xs font-semibold transition-all">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Consultar por WhatsApp</span>
+                    </button>
+                    <p class="text-[11px] text-zinc-500 mt-3">© 2023 - 2026 mrimportado23 Argentina. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+        <div class="bg-obsidian-900 border border-silver-500/30 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-obsidian-850/90 border border-zinc-700 text-zinc-300 hover:text-silver-400 hover:border-silver-500 flex items-center justify-center transition-all">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-12"></div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Slide-Over Drawer -->
+    <div id="cartDrawerBackdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-obsidian-900 border-l border-silver-500/25 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-zinc-800 flex items-center justify-between bg-obsidian-950/60">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-bag-shopping text-silver-400 text-lg"></i>
+                <div>
+                    <h3 class="font-serif font-bold text-lg text-white">Tu Selección</h3>
+                    <p class="text-[11px] text-zinc-400">Pedido directo por WhatsApp • Argentina</p>
+                </div>
+            </div>
+            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-obsidian-850 border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+        <div id="cartFooter" class="p-5 border-t border-zinc-800 bg-obsidian-950/90 space-y-4">
+            <div class="space-y-2.5">
+                <input type="text" id="customerNameInput" placeholder="Tu nombre (opcional para el pedido)" class="w-full bg-obsidian-850 border border-zinc-800 focus:border-silver-500/60 rounded-xl px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none">
+                <select id="shippingMethodInput" class="w-full bg-obsidian-850 border border-zinc-800 focus:border-silver-500/60 rounded-xl px-3.5 py-2 text-xs text-zinc-300 focus:outline-none">
+                    <option value="Envío a domicilio (Todo el país)">🚚 Envío a domicilio (Todo el país)</option>
+                    <option value="Retiro en sucursal de correo">📦 Retiro en sucursal de correo</option>
+                    <option value="Coordinar punto de entrega">🤝 Coordinar punto de entrega</option>
+                </select>
+            </div>
+
+            <div class="space-y-1.5 pt-2 border-t border-zinc-800/80 text-sm">
+                <div class="flex justify-between text-zinc-400 text-xs">
+                    <span>Ahorro total aplicado:</span>
+                    <span id="cartTotalSavings" class="text-emerald-400 font-semibold">$ 0</span>
+                </div>
+                <div class="flex justify-between items-baseline pt-1">
+                    <span class="font-medium text-zinc-200">Total a abonar:</span>
+                    <span id="cartTotalAmount" class="font-serif text-2xl font-bold silver-gradient-text">$ 0</span>
+                </div>
+            </div>
+
+            <button onclick="checkoutWhatsApp()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-950/50 transition-all active:scale-[0.99]">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Finalizar Pedido por WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- WhatsApp Number Configuration Modal -->
+    <div id="waConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-obsidian-900 border border-silver-500/30 rounded-3xl max-w-md w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-emerald-400"></i>
+                    Configurar WhatsApp
+                </h3>
+                <button onclick="closeWhatsAppConfig()" class="text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+                Ingresá el número de WhatsApp de <strong class="text-silver-400">mrimportado23</strong> (con código de país, ej: <code class="text-zinc-200">5491169755360</code>) donde se enviarán los pedidos generados en la tienda.
+            </p>
+            <label class="block text-xs font-medium text-zinc-300 mb-1.5">Número de WhatsApp (solo números)</label>
+            <input type="text" id="waPhoneInput" value="5491169755360" class="w-full bg-obsidian-850 border border-zinc-700 focus:border-silver-500 rounded-xl px-4 py-2.5 text-sm text-white mb-5 focus:outline-none">
+            <div class="flex justify-end gap-2.5">
+                <button onclick="closeWhatsAppConfig()" class="px-4 py-2 rounded-xl bg-obsidian-850 text-zinc-300 text-xs font-medium hover:bg-zinc-800">Cancelar</button>
+                <button onclick="saveWhatsAppConfig()" class="px-5 py-2 rounded-xl bg-silver-500 text-obsidian-950 text-xs font-bold hover:bg-silver-400">Guardar Número</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Customization Modal -->
+    <div id="photoEditModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-obsidian-900 border border-silver-500/30 rounded-3xl max-w-md w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-serif text-lg font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-camera text-silver-400"></i>
+                    Personalizar Foto del Perfume
+                </h3>
+                <button onclick="closePhotoEditModal()" class="text-zinc-400 hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="photoEditSubtitle" class="text-xs text-silver-300 font-medium mb-4"></p>
+            
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl p-3 h-40 flex items-center justify-center border border-zinc-700">
+                    <img id="photoEditPreview" src="" alt="Vista previa" class="max-h-full max-w-full object-contain">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">Subir foto desde tu celular o PC:</label>
+                    <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-obsidian-850 hover:bg-zinc-800 border border-dashed border-silver-500/50 text-silver-300 text-xs font-semibold cursor-pointer transition-all">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Seleccionar archivo de imagen</span>
+                        <input type="file" id="photoFileInput" accept="image/*" class="hidden" onchange="handleLocalPhotoUpload(event)">
+                    </label>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">O pegar enlace (URL) de imagen:</label>
+                    <input type="url" id="photoUrlInput" placeholder="https://..." oninput="previewPhotoUrl(this.value)" class="w-full bg-obsidian-850 border border-zinc-700 focus:border-silver-500 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none">
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2.5 mt-6 pt-4 border-t border-zinc-800">
+                <button onclick="resetCustomPhoto()" class="px-3.5 py-2 rounded-xl bg-obsidian-850 hover:bg-rose-950/50 text-zinc-400 hover:text-rose-300 text-xs font-medium transition-all">
+                    Restaurar original
+                </button>
+                <div class="flex gap-2">
+                    <button onclick="closePhotoEditModal()" class="px-4 py-2 rounded-xl bg-obsidian-850 text-zinc-300 text-xs font-medium hover:bg-zinc-800">Cancelar</button>
+                    <button onclick="saveCustomPhoto()" class="px-5 py-2 rounded-xl bg-silver-500 text-obsidian-950 text-xs font-bold hover:bg-silver-400">Guardar Foto</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="bg-obsidian-850 border border-silver-500/50 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-medium">
+            <i class="fa-solid fa-circle-check text-silver-400 text-base"></i>
+            <span id="toastMessage">Producto agregado a tu selección</span>
+        </div>
+    </div>
+
+    <script>
+        let WHATSAPP_NUMBER = localStorage.getItem('mrimportado23_wa') || '5491169755360';
+        let CUSTOM_PHOTOS = JSON.parse(localStorage.getItem('mrimportado23_custom_photos')) || {};
+        let editingProductId = null;
+        let pendingPhotoData = '';
+
+        const DIR_1 = "Perfumes PNG parte 1 de 3/";
+        const DIR_2 = "Perfumes PNG parte 2 de 3/";
+        const DIR_3 = "Perfumes PNG parte 3 de 3/";
+
+        const PRODUCTS = [
+            { id: 1, name: "Tiramisu Caramel Zimaya", brand: "Zimaya", price: 75999, oldPrice: 86999, gender: "Unisex", family: "Dulce/Gourmand", subFamily: "Gourmand Dulce", image: DIR_1 + "01 - Tiramisu Caramel Zimaya.png", shortNotes: "Caramelo tostado, miel, vainilla y café cremoso", topNotes: "Caramelo, Miel dorada", heartNotes: "Vainilla de Madagascar, Notas lácteas, Cumarina", baseNotes: "Almizcle blanco, Ámbar cálido" },
+            { id: 2, name: "Fakhar Platin", brand: "Lattafa", price: 60990, oldPrice: 78999, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Aromático", image: DIR_1 + "02 - Fakhar Platin.png", shortNotes: "Bergamota, jengibre, lavanda metálica y cedro", topNotes: "Bergamota, Jengibre fresco, Manzana verde", heartNotes: "Lavanda, Salvia, Geranio", baseNotes: "Haba tonka, Madera de cedro, Vetiver" },
+            { id: 3, name: "Fakhar Rose de Lattafa", brand: "Lattafa", price: 73990, oldPrice: 102999, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Floral Dulce", image: DIR_1 + "03 - Fakhar Rose de Lattafa.png", shortNotes: "Nardos, jazmín, azucena, granada y vainilla", topNotes: "Frutas, Azucena, Granada, Aldehídos", heartNotes: "Nardos, Jazmín, Gardenia, Madreselva", baseNotes: "Vainilla, Almizcle blanco, Ambroxan, Sándalo" },
+            { id: 4, name: "Armaf CDN Maleka", brand: "Armaf", price: 121990, oldPrice: 189900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Floral Frutal", image: DIR_1 + "04 - Armaf CDN Maleka.png", shortNotes: "Lichi, rosa turca, peonía y almizcle aterciopelado", topNotes: "Lichi, Bergamota, Pimienta rosa", heartNotes: "Rosa turca, Peonía, Notas florales", baseNotes: "Almizcle blanco, Vainilla, Cachemira" },
+            { id: 5, name: "Al Qiam Gold 100Ml", brand: "Lattafa", price: 62990, oldPrice: 75900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Amaderado Oud", image: DIR_1 + "05 - Al Qiam Gold 100Ml.png", shortNotes: "Azafrán, frambuesa, cuero, oud y ámbar", topNotes: "Azafrán, Frambuesa", heartNotes: "Cuero, Pachulí", baseNotes: "Madera de Oud, Ámbar, Benjuí" },
+            { id: 6, name: "Bharara King 100Ml", brand: "Bharara", price: 127990, oldPrice: 139900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Frutal Dulce", image: DIR_1 + "06 - Bharara King 100Ml.png", shortNotes: "Naranja, bergamota, frutas dulces, vainilla y almizcle", topNotes: "Naranja siciliana, Bergamota, Limón", heartNotes: "Notas frutales mediterráneas", baseNotes: "Vainilla pura, Almizcle blanco, Ámbar" },
+            { id: 7, name: "Odyssey Mega 100Ml", brand: "Armaf", price: 59900, oldPrice: 66900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Cítrico", image: DIR_1 + "07 - Odyssey Mega 100Ml.png", shortNotes: "Naranja, jengibre, salvia, enebro y haba tonka", topNotes: "Naranja, Bergamota, Jengibre, Limón", heartNotes: "Salvia, Enebro, Geranio, Piña", baseNotes: "Haba tonka, Cedro, Vetiver, Almizcle" },
+            { id: 8, name: "Odyssey Homme White", brand: "Armaf", price: 75999, oldPrice: 82900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Especiado", image: DIR_1 + "08 - Odyssey Homme White.png", shortNotes: "Yuzu, pimienta rosa, hojas de violeta y ámbar", topNotes: "Yuzu, Pomelo, Pimienta rosa", heartNotes: "Notas marinas, Hojas de violeta", baseNotes: "Ámbar, Madera de gaiac, Ámbar gris" },
+            { id: 9, name: "Club De Nuit Intense Man 105Ml", brand: "Armaf", price: 76990, oldPrice: 88900, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Cítrico Amaderado", image: DIR_1 + "09 - Club De Nuit Intense Man 105Ml.png", shortNotes: "Limón, piña, abedul ahumado, almizcle y ámbar gris", topNotes: "Limón, Piña, Bergamota, Grosellas negras", heartNotes: "Abedul ahumado, Jazmín, Rosa", baseNotes: "Almizcle, Ámbar gris, Pachulí, Vainilla" },
+            { id: 10, name: "9AM Dive", brand: "Afnan", price: 76900, oldPrice: 86900, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Acuático", image: DIR_1 + "10 - 9AM Dive.png", shortNotes: "Menta, limón, manzana, incienso y sándalo", topNotes: "Limón, Menta, Grosellas negras, Pimienta rosa", heartNotes: "Manzana, Incienso, Cedro", baseNotes: "Jengibre, Sándalo, Pachulí, Jazmín" },
+            { id: 11, name: "Blue Sapphire", brand: "Lattafa", price: 62900, oldPrice: 78900, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Aromático", image: DIR_1 + "11 - Blue Sapphire.png", shortNotes: "Menta, limón, notas marinas, geranio y cedro", topNotes: "Limón, Menta, Manzana", heartNotes: "Notas marinas, Geranio, Salvia", baseNotes: "Cedro, Pachulí" },
+            { id: 12, name: "Fatima Pink", brand: "Zimaya", price: 62900, oldPrice: 78900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Floral Frutal", image: DIR_1 + "12 - Fatima Pink.png", shortNotes: "Ruibarbo, lichi, rosa damascena, vainilla e incienso", topNotes: "Ruibarbo, Lichi, Bergamota, Nuez moscada", heartNotes: "Rosa turca, Peonía, Almizcle, Vainilla", baseNotes: "Cachemira, Cedro, Vetiver, Incienso" },
+            { id: 13, name: "Hawas Ice", brand: "Rasasi", price: 88900, oldPrice: 99800, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Acuático", image: DIR_1 + "13 - Hawas Ice.png", shortNotes: "Manzana helada, limón, ciruela, menta y ámbar", topNotes: "Manzana, Limón italiano, Bergamota, Anís estrellado", heartNotes: "Ciruela, Flor de azahar, Cardamomo", baseNotes: "Almizcle, Ámbar, Musgo, Madera flotante" },
+            { id: 14, name: "Yara Moi", brand: "Lattafa", price: 66900, oldPrice: 78900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Dulce Cremoso", image: DIR_2 + "14 - Yara Moi.png", shortNotes: "Durazno, jazmín, caramelo, ámbar y sándalo", topNotes: "Jazmín, Durazno (Melocotón)", heartNotes: "Caramelo, Ámbar", baseNotes: "Pachulí, Sándalo" },
+            { id: 15, name: "Badee al Oud Sublime Lattafa", brand: "Lattafa", price: 66900, oldPrice: 75900, gender: "Unisex", family: "Dulce/Gourmand", subFamily: "Frutal Dulce", image: DIR_2 + "15 - Badee al Oud Sublime Lattafa.png", shortNotes: "Manzana roja, lichi, rosa, ciruela y vainilla", topNotes: "Manzana, Lichi, Rosa", heartNotes: "Ciruela, Jazmín", baseNotes: "Musgo, Vainilla, Pachulí" },
+            { id: 16, name: "Vulcan Feu", brand: "French Avenue", price: 102900, oldPrice: 120900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Frutal Especiado", image: DIR_2 + "16 - Vulcan Feu.png", shortNotes: "Mango, jengibre, limón, cedro y oud ahumado", topNotes: "Mango tropical, Jengibre, Limón, Ruibarbo", heartNotes: "Pimienta rosa, Jazmín, Violeta", baseNotes: "Haba tonka, Cedro, Ámbar gris, Musgo" },
+            { id: 17, name: "Hawas Malibu", brand: "Rasasi", price: 87900, oldPrice: 94900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Tropical", image: DIR_2 + "17 - Hawas Malibu.png", shortNotes: "Brisa marina, cítricos costeros, coco y maderas claras", topNotes: "Bergamota costera, Limón, Notas acuáticas", heartNotes: "Lavanda marina, Salvia, Toque tropical", baseNotes: "Ámbar gris, Almizcle blanco, Madera de cedro" },
+            { id: 18, name: "Maahir Legacy", brand: "Lattafa", price: 62900, oldPrice: 76490, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Cítrico", image: DIR_2 + "18 - Maahir Legacy.png", shortNotes: "Lima, menta, pomelo, lavanda y ambroxan", topNotes: "Lima, Menta, Pomelo, Lavanda, Piña", heartNotes: "Bayas de enebro, Romero, Geranio, Pimienta negra", baseNotes: "Ambroxan, Musgo de roble, Vetiver, Haba tonka" },
+            { id: 19, name: "Odyssey Aqua", brand: "Armaf", price: 75990, oldPrice: 81900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Acuático", image: DIR_2 + "19 - Odyssey Aqua.png", shortNotes: "Naranja, toronja, menta, lavanda y ambroxan", topNotes: "Naranja, Toronja (Pomelo), Artemisia", heartNotes: "Menta, Lavanda", baseNotes: "Ambroxan, Ciprés, Pachulí" },
+            { id: 20, name: "Yara Rosa", brand: "Lattafa", price: 73900, oldPrice: 80900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Dulce Tropical", image: DIR_2 + "20 - Yara Rosa.png", shortNotes: "Orquídea, heliotropo, frutas tropicales y vainilla", topNotes: "Orquídea, Heliotropo, Mandarina", heartNotes: "Acorde gourmand, Frutas tropicales", baseNotes: "Vainilla, Almizcle, Sándalo" },
+            { id: 21, name: "Panther Edp Maison Alhambra", brand: "Maison Alhambra", price: 53999, oldPrice: 68999, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Amaderado Aromático", image: DIR_2 + "21 - Panther Edp Maison Alhambra.png", shortNotes: "Lavanda, cítricos, humo terroso, pachulí y vainilla", topNotes: "Lavanda, Cáscara de limón, Limón de Amalfi", heartNotes: "Lavanda, Humo, Notas terrosas, Manzana", baseNotes: "Vainilla, Lavanda, Vetiver" },
+            { id: 22, name: "Victoria EDP 100ML", brand: "Lattafa", price: 78999, oldPrice: 88900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Floral Gourmand", image: DIR_2 + "22 - Victoria EDP 100ML.png", shortNotes: "Tarta de limón merengada, neroli y vainilla cremosa", topNotes: "Merengue de limón, Cítricos brillantes", heartNotes: "Neroli, Flores blancas", baseNotes: "Vainilla, Almizcle suave" },
+            { id: 23, name: "Teriaq Lattafa", brand: "Lattafa", price: 69999, oldPrice: 78999, gender: "Unisex", family: "Dulce/Gourmand", subFamily: "Gourmand Especiado", image: DIR_2 + "23 - Teriaq Lattafa.png", shortNotes: "Caramelo, almendra amarga, miel, cuero y vainilla", topNotes: "Caramelo, Almendra amarga, Chavacano, Pimienta rosa", heartNotes: "Miel, Ruibarbo, Flores blancas, Rosa", baseNotes: "Cuero, Vainilla, Almizcle, Vetiver, Ládano" },
+            { id: 24, name: "Musamam", brand: "Lattafa", price: 73999, oldPrice: 82999, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Amaderado Especiado", image: DIR_2 + "24 - Musamam.png", shortNotes: "Azafrán, mandarina, incienso, madera de akigala y cuero", topNotes: "Mandarina italiana, Lavanda, Azafrán", heartNotes: "Madera de ámbar, Cedro de Virginia, Geranio", baseNotes: "Madera de Akigala, Incienso, Ládano" },
+            { id: 25, name: "La Collection D'antiquités 1910 Lattafa", brand: "Lattafa", price: 89999, oldPrice: 90999, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Frutal Amaderado", image: DIR_2 + "25 - La Collection D'antiquités 1910 Lattafa.png", shortNotes: "Manzana, rosa, davana, haba tonka y pachulí vintage", topNotes: "Manzana, Rosa, Davana", heartNotes: "Osmanto, Cedro", baseNotes: "Haba tonka, Vainilla, Pachulí" },
+            { id: 26, name: "Khamrah EDP 100ML", brand: "Lattafa", price: 60999, oldPrice: 70800, gender: "Unisex", family: "Dulce/Gourmand", subFamily: "Gourmand Canela", image: DIR_2 + "26 - Khamrah EDP 100ML.png", shortNotes: "Canela, dátiles, praliné, vainilla y haba tonka", topNotes: "Canela, Nuez moscada, Bergamota", heartNotes: "Dátiles, Praliné, Nardos, Mahonial", baseNotes: "Vainilla, Haba tonka, Amberwood, Mirra, Benjuí" },
+            { id: 27, name: "His Confession", brand: "Lattafa", price: 80900, oldPrice: 89900, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Amaderado Vainilla", image: DIR_3 + "27 - His Confession.png", shortNotes: "Canela, lavanda, iris, benjuí, vainilla e incienso", topNotes: "Canela, Lavanda, Mandarina", heartNotes: "Iris, Benjuí, Ciprés, Mahonial", baseNotes: "Vainilla, Haba tonka, Ámbar, Cedro, Incienso" },
+            { id: 28, name: "Lattafa Bade'e Oud For Glory 100ML", brand: "Lattafa", price: 60999, oldPrice: 68999, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Oud Especiado", image: DIR_3 + "28 - Lattafa Bade'e Oud For Glory 100ML.png", shortNotes: "Azafrán, nuez moscada, lavanda, oud y pachulí", topNotes: "Azafrán, Nuez moscada, Lavanda", heartNotes: "Madera de Oud, Pachulí", baseNotes: "Madera de Oud, Pachulí, Almizcle" },
+            { id: 29, name: "BAO Honor & Glory EDP 100ML", brand: "Lattafa", price: 60999, oldPrice: 68999, gender: "Unisex", family: "Dulce/Gourmand", subFamily: "Gourmand Piña", image: DIR_3 + "29 - BAO Honor & Glory EDP 100ML.png", shortNotes: "Piña crème brûlée, cúrcuma, canela, vainilla y sándalo", topNotes: "Piña, Crème brûlée", heartNotes: "Canela, Benjuí, Cúrcuma, Pimienta negra", baseNotes: "Vainilla, Sándalo, Cachemira, Musgo" },
+            { id: 30, name: "Art Of Universe", brand: "Lattafa Pride", price: 82999, oldPrice: 99900, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Frutal", image: DIR_3 + "30 - Art Of Universe.png", shortNotes: "Mandarina, menta, jengibre, pera y almizcle cósmico", topNotes: "Mandarina, Bergamota, Menta, Jengibre", heartNotes: "Pera, Flor de azahar", baseNotes: "Almizcle, Ámbar, Cedro" },
+            { id: 31, name: "Bharara Don", brand: "Bharara", price: 127999, oldPrice: 132999, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Dulce Especiado", image: DIR_3 + "31 - Bharara Don.png", shortNotes: "Especias cálidas, cuero fino, ámbar oscuro y vainilla", topNotes: "Bergamota, Pimienta especiada", heartNotes: "Cuero, Cedro, Notas aromáticas", baseNotes: "Ámbar, Vainilla, Madera de Oud" },
+            { id: 32, name: "Sabah Al Ward EDP 100 ML", brand: "Al Wataniah", price: 56999, oldPrice: 60900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Floral Dulce", image: DIR_3 + "32 - Sabah Al Ward EDP 100 ML.png", shortNotes: "Mandarina, cacao, flor de azahar, jazmín y vainilla", topNotes: "Pimienta rosa, Mandarina", heartNotes: "Vaina de cacao, Flor de azahar del naranjo, Jazmín sambac", baseNotes: "Vainilla, Haba tonka, Pachulí" },
+            { id: 33, name: "9PM EDT 100ML", brand: "Afnan", price: 73999, oldPrice: 80900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Dulce Vainilla", image: DIR_3 + "33 - 9PM EDT 100ML.png", shortNotes: "Manzana, canela, lavanda silvestre, vainilla y ámbar", topNotes: "Manzana, Canela, Lavanda silvestre, Bergamota", heartNotes: "Flor de azahar del naranjo, Lirio de los valles", baseNotes: "Vainilla, Haba tonka, Ámbar, Pachulí" },
+            { id: 34, name: "The Kingdom 100ML", brand: "Lattafa", price: 79999, oldPrice: 89900, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Aromático Vainilla", image: DIR_3 + "34 - The Kingdom 100ML.png", shortNotes: "Menta, lavanda, salvia, tabaco rubio y vainilla cálida", topNotes: "Menta fresca, Lavanda, Salvia", heartNotes: "Tabaco, Flor de azahar, Vainilla", baseNotes: "Haba tonka, Benjuí, Ámbar" },
+            { id: 35, name: "Moschino Toy Boy EDP", brand: "Moschino", price: 94900, oldPrice: 109900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Especiado Floral", image: DIR_3 + "35 - Moschino Toy Boy EDP.png", shortNotes: "Pimienta rosa, pera, clavo, rosa y cachemira", topNotes: "Pimienta rosa, Pera italiana, Bergamota, Nuez moscada", heartNotes: "Rosa, Clavo de olor, Magnolia, Lino", baseNotes: "Cachemira, Vetiver de Haití, Sándalo, Ámbar" },
+            { id: 36, name: "Rasasi Hawas Kobra", brand: "Rasasi", price: 91900, oldPrice: 99900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Intenso", image: DIR_3 + "36 - Rasasi Hawas Kobra.png", shortNotes: "Cítricos vibrantes, acordes frescos, especias y fondo ambarado", topNotes: "Cítricos frescos, Bergamota", heartNotes: "Acordes aromáticos y especiados suaves", baseNotes: "Ámbar, Almizcle, Maderas modernas" },
+            { id: 37, name: "Dumont Nitro Red", brand: "Dumont", price: 84900, oldPrice: 94900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Frutal", image: DIR_3 + "37 - Dumont Nitro Red.png", shortNotes: "Sandía fresca, cítricos, lavanda, ámbar y maderas", topNotes: "Sandía, Bergamota, Limón", heartNotes: "Lavanda, Cardamomo, Acorde marino", baseNotes: "Ámbar, Cedro, Almizcle" },
+            { id: 38, name: "Rayhaan Elixir", brand: "Rayhaan", price: 86900, oldPrice: 96900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Ámbar Vainilla", image: DIR_3 + "38 - Rayhaan Elixir.png", shortNotes: "Menta, lavanda, miel, vainilla y haba tonka", topNotes: "Menta, Lavanda, Bergamota", heartNotes: "Miel, Canela, Benjuí", baseNotes: "Vainilla, Haba tonka, Ámbar" }
+        ];
+
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let cart = JSON.parse(localStorage.getItem('mrimportado23_cart')) || [];
+
+        function formatARS(num) {
+            return '$ ' + Math.round(num).toLocaleString('es-AR');
+        }
+
+        function calcDiscount(price, oldPrice) {
+            if (!oldPrice || oldPrice <= price) return 0;
+            return Math.round(((oldPrice - price) / oldPrice) * 100);
+        }
+
+        function getProductImage(perfume) {
+            return CUSTOM_PHOTOS[perfume.id] || encodeURI(perfume.image) || '';
+        }
+
+        function renderPhotoBox(perfume, sizeClass = 'h-56', isThumb = false) {
+            const imgSrc = getProductImage(perfume);
+            const safeName = perfume.name.replace(/'/g, "\\'");
+            if (imgSrc) {
+                return `
+                    <img 
+                        src="${imgSrc}" 
+                        alt="${perfume.name}" 
+                        loading="lazy"
+                        class="product-studio-img transition-transform duration-500 group-hover:scale-105"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                    >
+                    <div class="hidden w-full h-full flex flex-col items-center justify-center bg-zinc-100 text-zinc-800 rounded-lg p-2 text-center">
+                        <i class="fa-solid fa-camera text-zinc-400 ${isThumb ? 'text-xs' : 'text-lg mb-1'}"></i>
+                        <span class="${isThumb ? 'text-[9px]' : 'text-[11px]'} font-semibold line-clamp-2">${safeName}</span>
+                    </div>
+                `;
+            }
+            return `
+                <div class="w-full h-full flex flex-col items-center justify-center bg-zinc-100 text-zinc-800 rounded-lg p-2 text-center">
+                    <i class="fa-solid fa-camera text-zinc-400 ${isThumb ? 'text-xs' : 'text-lg mb-1'}"></i>
+                    <span class="${isThumb ? 'text-[9px]' : 'text-[11px]'} font-semibold line-clamp-2">${safeName}</span>
+                </div>
+            `;
+        }
+
+        function renderCatalog() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const sortVal = document.getElementById('sortSelect').value;
+
+            let filtered = PRODUCTS.filter(p => {
+                const matchesFilter = currentFilter === 'all' || p.gender === currentFilter || p.family === currentFilter;
+                const q = searchQuery.toLowerCase().trim();
+                const matchesSearch = !q || 
+                    p.name.toLowerCase().includes(q) || 
+                    p.brand.toLowerCase().includes(q) || 
+                    p.subFamily.toLowerCase().includes(q) || 
+                    p.shortNotes.toLowerCase().includes(q) ||
+                    p.gender.toLowerCase().includes(q);
+                return matchesFilter && matchesSearch;
+            });
+
+            if (sortVal === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortVal === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortVal === 'discount-desc') {
+                filtered.sort((a, b) => calcDiscount(b.price, b.oldPrice) - calcDiscount(a.price, a.oldPrice));
+            }
+
+            document.getElementById('resultsCountText').textContent = 
+                filtered.length === PRODUCTS.length ? 'Mostrando todos los perfumes' : `Mostrando ${filtered.length} resultados`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                const discount = calcDiscount(p.price, p.oldPrice);
+                const genderBadgeColor = 
+                    p.gender === 'Masculino' ? 'text-sky-700 bg-sky-100/95 border-sky-300' :
+                    p.gender === 'Femenino' ? 'text-rose-700 bg-rose-100/95 border-rose-300' :
+                    'text-amber-900 bg-amber-100/95 border-amber-300';
+
+                return `
+                    <article class="group bg-obsidian-900 border border-zinc-800/90 hover:border-silver-500/50 rounded-2xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-silver-subtle">
+                        <div>
+                            <div class="p-3 pb-2 bg-obsidian-950/70 border-b border-zinc-800/70">
+                                <div class="bg-white rounded-xl p-3 flex items-center justify-center h-56 relative overflow-hidden group-hover:scale-[1.02] transition-transform duration-300 shadow-inner">
+                                    <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 z-10 pointer-events-none">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-lg border shadow-sm ${genderBadgeColor}">
+                                            ${p.gender}
+                                        </span>
+                                        ${discount > 0 ? `
+                                            <span class="bg-gradient-to-r from-obsidian-950 to-zinc-800 text-silver-400 border border-silver-500/40 text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg shadow-md">
+                                                -${discount}% OFF
+                                            </span>
+                                        ` : ''}
+                                    </div>
+
+                                    <div onclick="openQuickView(${p.id})" class="w-full h-full flex items-center justify-center cursor-pointer pt-4 pb-1">
+                                        ${renderPhotoBox(p, 'h-56', false)}
+                                    </div>
+
+                                    <button 
+                                        onclick="openPhotoEditModal(${p.id}, event)" 
+                                        title="Cambiar o subir foto propia"
+                                        class="absolute bottom-2 right-2 z-10 w-8 h-8 rounded-full bg-obsidian-950/85 hover:bg-silver-500 text-zinc-200 hover:text-obsidian-950 border border-zinc-700 hover:border-silver-500 flex items-center justify-center text-xs shadow-md transition-all opacity-80 hover:opacity-100"
+                                    >
+                                        <i class="fa-solid fa-camera"></i>
+                                    </button>
+                                </div>
+
+                                <button 
+                                    onclick="openQuickView(${p.id})"
+                                    class="w-full mt-2.5 py-1.5 rounded-xl bg-obsidian-850/90 hover:bg-zinc-800 border border-zinc-700/80 text-zinc-300 hover:text-silver-400 text-[11px] font-medium flex items-center justify-center gap-1.5 transition-all"
+                                >
+                                    <i class="fa-regular fa-eye"></i>
+                                    <span>Vista Rápida & Pirámide Olfativa</span>
+                                </button>
+                            </div>
+
+                            <div class="p-4 sm:p-5">
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[11px] font-semibold uppercase tracking-widest text-silver-400">${p.brand}</span>
+                                    <span class="text-[10px] text-zinc-400 bg-obsidian-850 px-2 py-0.5 rounded-md border border-zinc-800">${p.subFamily}</span>
+                                </div>
+                                <h3 onclick="openQuickView(${p.id})" class="cursor-pointer font-serif font-bold text-base text-white group-hover:text-silver-300 transition-colors line-clamp-2 min-h-[44px]">
+                                    ${p.name}
+                                </h3>
+                                <p class="text-xs text-zinc-400 mt-2 line-clamp-2 leading-relaxed">
+                                    <i class="fa-solid fa-sparkles text-silver-500/70 mr-1 text-[10px]"></i>
+                                    ${p.shortNotes}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-4 sm:px-5 pb-5 pt-2 border-t border-zinc-800/60 bg-obsidian-900/50">
+                            <div class="flex items-baseline gap-2.5 mb-3">
+                                <span class="text-xl font-bold text-white tracking-tight">${formatARS(p.price)}</span>
+                                <span class="text-xs text-zinc-500 line-through">${formatARS(p.oldPrice)}</span>
+                            </div>
+
+                            <button 
+                                onclick="addToCart(${p.id})" 
+                                class="w-full py-2.5 px-4 rounded-xl bg-obsidian-850 hover:bg-silver-500 text-silver-400 hover:text-obsidian-950 border border-silver-500/40 hover:border-silver-500 font-semibold text-xs flex items-center justify-center gap-2 transition-all active:scale-95"
+                            >
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Agregar al carrito</span>
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.className = 'filter-btn active shrink-0 px-4 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all bg-silver-500 text-obsidian-950 shadow-silver-subtle';
+                } else {
+                    btn.className = 'filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-medium tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-silver-500/40';
+                }
+            });
+            renderCatalog();
+        }
+
+        function resetFilters() {
+            currentFilter = 'all';
+            searchQuery = '';
+            document.getElementById('desktopSearchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            document.getElementById('clearDesktopSearch').classList.add('hidden');
+            document.getElementById('clearMobileSearch').classList.add('hidden');
+            document.getElementById('sortSelect').value = 'featured';
+            setFilter('all');
+        }
+
+        function handleSearchInput(val) {
+            searchQuery = val;
+            document.getElementById('desktopSearchInput').value = val;
+            document.getElementById('mobileSearchInput').value = val;
+            const hasText = val.trim().length > 0;
+            document.getElementById('clearDesktopSearch').classList.toggle('hidden', !hasText);
+            document.getElementById('clearMobileSearch').classList.toggle('hidden', !hasText);
+            renderCatalog();
+        }
+
+        function clearSearch() { handleSearchInput(''); }
+
+        document.getElementById('desktopSearchInput').addEventListener('input', (e) => handleSearchInput(e.target.value));
+        document.getElementById('mobileSearchInput').addEventListener('input', (e) => handleSearchInput(e.target.value));
+
+        function openQuickView(id) {
+            const p = PRODUCTS.find(item => item.id === id);
+            if (!p) return;
+            const discount = calcDiscount(p.price, p.oldPrice);
+
+            const content = document.getElementById('quickViewContent');
+            content.innerHTML = `
+                <div class="md:col-span-5 bg-obsidian-950 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-zinc-800">
+                    <div class="bg-white rounded-2xl p-4 w-full h-56 flex items-center justify-center shadow-lg">
+                        ${renderPhotoBox(p, 'h-56', false)}
+                    </div>
+                    <div class="mt-4 flex flex-wrap justify-center gap-2">
+                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-silver-500/10 border border-silver-500/30 text-silver-300">${p.gender}</span>
+                        <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-zinc-800 text-zinc-300">${p.subFamily}</span>
+                    </div>
+                </div>
+                <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-silver-400">${p.brand}</p>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-1">${p.name}</h3>
+                        <div class="flex items-center gap-3 mt-3 pb-4 border-b border-zinc-800">
+                            <span class="text-2xl font-bold text-white">${formatARS(p.price)}</span>
+                            <span class="text-sm text-zinc-500 line-through">${formatARS(p.oldPrice)}</span>
+                            ${discount > 0 ? `<span class="bg-silver-500 text-obsidian-950 text-xs font-extrabold px-2.5 py-0.5 rounded-lg">-${discount}% OFF</span>` : ''}
+                        </div>
+                        <div class="mt-4 space-y-3">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-silver-400"></i> Pirámide Olfativa
+                            </h4>
+                            <div class="bg-obsidian-850/90 border border-zinc-800/90 rounded-xl p-3 space-y-2 text-xs">
+                                <div><span class="text-silver-400 font-semibold">Notas de Salida:</span><span class="text-zinc-300 ml-1">${p.topNotes}</span></div>
+                                <div><span class="text-silver-400 font-semibold">Notas de Corazón:</span><span class="text-zinc-300 ml-1">${p.heartNotes}</span></div>
+                                <div><span class="text-silver-400 font-semibold">Notas de Fondo:</span><span class="text-zinc-300 ml-1">${p.baseNotes}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex gap-3">
+                        <button onclick="addToCart(${p.id}); closeQuickView();" class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-silver-600 to-silver-500 hover:from-silver-500 hover:to-silver-400 text-obsidian-950 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-silver-subtle transition-all">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Agregar al carrito</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickViewModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('quickViewModal').addEventListener('click', closeQuickView);
+
+        function openPhotoEditModal(id, event) {
+            if (event) event.stopPropagation();
+            const p = PRODUCTS.find(item => item.id === id);
+            if (!p) return;
+            editingProductId = id;
+            pendingPhotoData = getProductImage(p);
+            document.getElementById('photoEditSubtitle').textContent = p.name;
+            document.getElementById('photoEditPreview').src = pendingPhotoData || '';
+            document.getElementById('photoUrlInput').value = CUSTOM_PHOTOS[id] && !CUSTOM_PHOTOS[id].startsWith('data:') ? CUSTOM_PHOTOS[id] : '';
+            document.getElementById('photoFileInput').value = '';
+            const modal = document.getElementById('photoEditModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePhotoEditModal() {
+            const modal = document.getElementById('photoEditModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            editingProductId = null;
+        }
+
+        function previewPhotoUrl(url) {
+            const trimmed = url.trim();
+            if (trimmed) {
+                pendingPhotoData = trimmed;
+                document.getElementById('photoEditPreview').src = trimmed;
+            }
+        }
+
+        function handleLocalPhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                pendingPhotoData = e.target.result;
+                document.getElementById('photoEditPreview').src = pendingPhotoData;
+                document.getElementById('photoUrlInput').value = '';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveCustomPhoto() {
+            if (!editingProductId || !pendingPhotoData) return;
+            try {
+                CUSTOM_PHOTOS[editingProductId] = pendingPhotoData;
+                localStorage.setItem('mrimportado23_custom_photos', JSON.stringify(CUSTOM_PHOTOS));
+                renderCatalog();
+                updateCartUI();
+                closePhotoEditModal();
+                showToast('Foto actualizada correctamente');
+            } catch (err) {
+                showToast('Imagen demasiado pesada para guardar en el navegador');
+            }
+        }
+
+        function resetCustomPhoto() {
+            if (!editingProductId) return;
+            delete CUSTOM_PHOTOS[editingProductId];
+            localStorage.setItem('mrimportado23_custom_photos', JSON.stringify(CUSTOM_PHOTOS));
+            renderCatalog();
+            updateCartUI();
+            closePhotoEditModal();
+            showToast('Foto original restaurada');
+        }
+
+        document.getElementById('photoEditModal').addEventListener('click', closePhotoEditModal);
+
+        function saveCart() {
+            localStorage.setItem('mrimportado23_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(id) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) { existing.qty += 1; } else { cart.push({ id, qty: 1 }); }
+            saveCart();
+            const perfume = PRODUCTS.find(p => p.id === id);
+            showToast(`Agregado: ${perfume.name}`);
+        }
+
+        function updateQty(id, delta) {
+            const idx = cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) { cart.splice(idx, 1); }
+            saveCart();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cartBadgeCount').textContent = totalItems;
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
+                        <div class="w-16 h-16 rounded-2xl bg-obsidian-850 border border-zinc-800 flex items-center justify-center text-zinc-500 text-2xl mb-4">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <h4 class="font-serif font-bold text-base text-white">Tu selección está vacía</h4>
+                        <p class="text-xs text-zinc-400 mt-1.5 max-w-xs">Explorá nuestro catálogo de fragancias árabes e importadas y agregá tus favoritas.</p>
+                        <button onclick="toggleCart(false)" class="mt-5 px-5 py-2.5 rounded-xl bg-silver-500 text-obsidian-950 font-semibold text-xs hover:bg-silver-400 transition-all">
+                            Explorar Perfumes
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            let totalAmount = 0;
+            let totalOldAmount = 0;
+
+            container.innerHTML = cart.map(item => {
+                const p = PRODUCTS.find(perf => perf.id === item.id);
+                if (!p) return '';
+                const subTotal = p.price * item.qty;
+                totalAmount += subTotal;
+                totalOldAmount += p.oldPrice * item.qty;
+
+                return `
+                    <div class="flex gap-3.5 bg-obsidian-850/90 border border-zinc-800 p-3.5 rounded-2xl items-center">
+                        <div class="w-14 h-16 shrink-0 bg-white rounded-xl p-1.5 flex items-center justify-center border border-zinc-700 overflow-hidden">
+                            ${renderPhotoBox(p, 'h-14', true)}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-silver-400">${p.brand}</p>
+                            <h4 class="text-xs font-semibold text-white truncate">${p.name}</h4>
+                            <p class="text-sm font-bold text-zinc-100 mt-1">${formatARS(subTotal)}</p>
+                            <div class="flex items-center justify-between mt-2">
+                                <div class="inline-flex items-center bg-obsidian-950 border border-zinc-800 rounded-lg">
+                                    <button onclick="updateQty(${p.id}, -1)" class="w-7 h-7 flex items-center justify-center text-zinc-400 hover:text-white text-xs">-</button>
+                                    <span class="px-2.5 text-xs font-semibold text-white">${item.qty}</span>
+                                    <button onclick="updateQty(${p.id}, 1)" class="w-7 h-7 flex items-center justify-center text-zinc-400 hover:text-silver-400 text-xs">+</button>
+                                </div>
+                                <button onclick="removeFromCart(${p.id})" class="text-zinc-500 hover:text-rose-400 text-xs p-1.5" title="Eliminar">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const savings = Math.max(0, totalOldAmount - totalAmount);
+            document.getElementById('cartTotalSavings').textContent = formatARS(savings);
+            document.getElementById('cartTotalAmount').textContent = formatARS(totalAmount);
+        }
+
+        function toggleCart(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const backdrop = document.getElementById('cartDrawerBackdrop');
+            if (open) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+            }
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+            const customerName = document.getElementById('customerNameInput').value.trim();
+            const shippingMethod = document.getElementById('shippingMethodInput').value;
+            let total = 0;
+            let lines = [`👑 *NUEVO PEDIDO - MRIMPORTADO23* 👑`];
+            if (customerName) lines.push(`👤 *Cliente:* ${customerName}`);
+            lines.push(`🚚 *Modalidad:* ${shippingMethod}`, ``, `🛍️ *Detalle de fragancias:*`);
+
+            cart.forEach((item, idx) => {
+                const p = PRODUCTS.find(perf => perf.id === item.id);
+                if (p) {
+                    const sub = p.price * item.qty;
+                    total += sub;
+                    lines.push(`${idx + 1}. *${p.name}* (x${item.qty}) — ${formatARS(sub)}`);
+                }
+            });
+
+            lines.push(``, `💰 *TOTAL A ABONAR: ${formatARS(total)}*`, ``, `¡Hola! Quisiera confirmar disponibilidad y coordinar el pago/envío de mi pedido.`);
+            const message = encodeURIComponent(lines.join('\n'));
+            const cleanPhone = WHATSAPP_NUMBER.replace(/\D/g, '');
+            window.open(`https://wa.me/${cleanPhone}?text=${message}`, '_blank');
+        }
+
+        function openDirectWhatsApp() {
+            const cleanPhone = WHATSAPP_NUMBER.replace(/\D/g, '');
+            const msg = encodeURIComponent("¡Hola mrimportado23! Quisiera hacer una consulta sobre los perfumes disponibles.");
+            window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
+        }
+
+        function openWhatsAppConfig() {
+            document.getElementById('waPhoneInput').value = WHATSAPP_NUMBER;
+            const modal = document.getElementById('waConfigModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWhatsAppConfig() {
+            const modal = document.getElementById('waConfigModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveWhatsAppConfig() {
+            const val = document.getElementById('waPhoneInput').value.replace(/\D/g, '');
+            if (val.length >= 8) {
+                WHATSAPP_NUMBER = val;
+                localStorage.setItem('mrimportado23_wa', val);
+                closeWhatsAppConfig();
+                showToast('Número de WhatsApp actualizado');
+            } else {
+                showToast('Ingresá un número válido con código de país');
+            }
+        }
+
+        document.getElementById('waConfigModal').addEventListener('click', closeWhatsAppConfig);
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2500);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCatalog();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>

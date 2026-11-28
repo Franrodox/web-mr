@@ -549,12 +549,12 @@
 
     <script>
         const DEFAULT_TITLE = 'MRIMPORTADO23 // BLACK FRIDAY DROP';
-        const DEFAULT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxRSXa0h2yMI9EY8ijVOt-5OoPoCDwr8K6wAbtJvsI_eiznJMYygHMasUWhOOAez05A/exec';
+        const DEFAULT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbyTHzmAWzd5rL4uwaJzTLpNzbC59jVoJCsXa7ZXtiKz0nlLg7DVPKxeJvYa061EucQ/exec';
         const FIRST_PURCHASE_DISCOUNT = 6900;
 
-        // Limpia automáticamente el enlace viejo de Apps Script si había quedado guardado en el navegador
+        // Fuerza a limpiar webhooks anteriores guardados en localStorage para usar siempre el nuevo
         const savedWebhook = localStorage.getItem('mrimportado23_email_webhook');
-        if (savedWebhook && savedWebhook.includes('AKfycbzqjRbIDWL4LRHpJK9dFugEeHP09fWxwKxmA-fPOZJLs16b2qAQamacS5HDR7rkqq22')) {
+        if (savedWebhook && savedWebhook !== DEFAULT_WEBHOOK) {
             localStorage.removeItem('mrimportado23_email_webhook');
         }
 

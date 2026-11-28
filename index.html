@@ -108,7 +108,7 @@
             <div class="flex items-center gap-2 font-mono">
                 <span class="w-2 h-2 bg-red-500 animate-ping"></span>
                 <span class="text-zinc-400 uppercase tracking-wider text-[11px]">CIERRE DE DROP:</span>
-                <span id="bfCountdown" class="bg-white text-black font-black px-2 py-0.5 tracking-widest">04:59:59</span>
+                <span id="bfCountdown" class="bg-white text-black font-black px-2 py-0.5 tracking-widest">23:59:59</span>
             </div>
 
             <button onclick="openPromoModal(true)" class="bg-emerald-400 hover:bg-emerald-300 text-black font-black text-[11px] uppercase tracking-wider px-3 py-1 transition-all flex items-center gap-1.5">
@@ -568,19 +568,20 @@
         let tabBlinkInterval = null;
 
         function initBlackFridayTimer() {
-            const KEY = 'mrimportado23_bf_end';
+            const KEY = 'mrimportado23_bf_end_24h';
+            const DURATION_24H = (23 * 3600 + 59 * 60 + 59) * 1000;
             let endTime = Number(localStorage.getItem(KEY));
             if (!endTime || endTime <= Date.now()) {
-                endTime = Date.now() + (4 * 3600 + 59 * 60 + 59) * 1000;
+                endTime = Date.now() + DURATION_24H;
                 localStorage.setItem(KEY, String(endTime));
             }
             const el = document.getElementById('bfCountdown');
             setInterval(() => {
                 let diff = Math.max(0, Math.floor((endTime - Date.now()) / 1000));
                 if (diff === 0) {
-                    endTime = Date.now() + (4 * 3600 + 59 * 60 + 59) * 1000;
+                    endTime = Date.now() + DURATION_24H;
                     localStorage.setItem(KEY, String(endTime));
-                    diff = 4 * 3600 + 59 * 60 + 59;
+                    diff = 23 * 3600 + 59 * 60 + 59;
                 }
                 const h = String(Math.floor(diff / 3600)).padStart(2, '0');
                 const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');

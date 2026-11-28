@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BLACK FRIDAY | mrimportado23 • Perfumes Árabes e Importados</title>
+    <title>MRIMPORTADO23 // BLACK FRIDAY DROP</title>
     <link rel="icon" type="image/png" href="logo.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
@@ -18,27 +18,18 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        serif: ['Cinzel', 'serif'],
+                        display: ['Syne', 'sans-serif'],
                     },
                     colors: {
-                        obsidian: {
-                            950: '#050507',
-                            900: '#0A0A0E',
-                            850: '#111116',
-                            800: '#181820',
-                            700: '#262632',
-                        },
-                        silver: {
-                            300: '#F8FAFC',
-                            400: '#E2E8F0',
-                            500: '#CBD5E1',
-                            600: '#94A3B8',
-                            700: '#475569',
+                        void: '#000000',
+                        surface: '#09090B',
+                        panel: '#121215',
+                        chrome: {
+                            100: '#FFFFFF',
+                            300: '#E4E4E7',
+                            500: '#A1A1AA',
+                            700: '#3F3F46',
                         }
-                    },
-                    boxShadow: {
-                        'silver-glow': '0 0 32px -2px rgba(248, 250, 252, 0.35)',
-                        'silver-subtle': '0 4px 20px -2px rgba(203, 213, 225, 0.15)',
                     }
                 }
             }
@@ -46,79 +37,119 @@
     </script>
 
     <style>
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #050507; }
-        ::-webkit-scrollbar-thumb { background: #272734; border-radius: 9999px; }
-        ::-webkit-scrollbar-thumb:hover { background: #CBD5E1; }
-        .silver-gradient-text {
-            background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 45%, #94A3B8 100%);
+        body { background-color: #000000; color: #FFFFFF; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #000000; }
+        ::-webkit-scrollbar-thumb { background: #3F3F46; }
+        ::-webkit-scrollbar-thumb:hover { background: #FFFFFF; }
+
+        .chrome-text {
+            background: linear-gradient(180deg, #FFFFFF 0%, #D4D4D8 55%, #71717A 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
+        .grid-bg {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 22s linear infinite;
+        }
+        .animate-marquee:hover { animation-play-state: paused; }
+
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .product-studio-img { max-height: 100%; max-width: 100%; object-fit: contain; }
+
         @keyframes popIn {
-            0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); }
             100% { opacity: 1; transform: scale(1) translateY(0); }
         }
-        .animate-pop-in { animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .animate-pop-in { animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     </style>
 </head>
-<body class="bg-obsidian-950 text-zinc-100 font-sans antialiased selection:bg-white selection:text-obsidian-950 min-h-screen flex flex-col">
+<body class="bg-void text-white font-sans antialiased selection:bg-white selection:text-black min-h-screen flex flex-col">
 
-    <!-- Black Friday Live Countdown Bar -->
-    <div class="bg-white text-obsidian-950 text-xs py-2 px-4 text-center font-extrabold tracking-wide border-b border-zinc-300">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <span class="inline-flex items-center gap-1.5 uppercase">
-                <i class="fa-solid fa-fire text-red-600 animate-bounce"></i>
-                <span>BLACK FRIDAY MRIMPORTADO23 • TERMINA EN:</span>
-            </span>
-            <span id="bfCountdown" class="font-mono bg-obsidian-950 text-white px-2.5 py-0.5 rounded-md text-xs tracking-widest">
-                04:59:59
-            </span>
-            <button onclick="openPromoModal(true)" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black uppercase hover:bg-emerald-700 transition-all shadow-sm">
-                <span>+ $6.900 OFF EXTRA</span>
+    <!-- Top Brutalist Marquee Strip -->
+    <div class="bg-white text-black border-b border-zinc-300 overflow-hidden py-1.5 select-none">
+        <div class="animate-marquee text-[11px] font-black uppercase tracking-[0.2em]">
+            <span class="mx-6">⚡ BLACK FRIDAY DROP • MRIMPORTADO23</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">UNIDADES LIMITADAS EN TODO EL CATÁLOGO</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">100% ORIGINALES SELLADOS EN CELOFÁN</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">ENVÍOS EXPRESS A TODO EL PAÍS</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">⚡ BLACK FRIDAY DROP • MRIMPORTADO23</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">UNIDADES LIMITADAS EN TODO EL CATÁLOGO</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">100% ORIGINALES SELLADOS EN CELOFÁN</span>
+            <span class="mx-6">•</span>
+            <span class="mx-6">ENVÍOS EXPRESS A TODO EL PAÍS</span>
+            <span class="mx-6">•</span>
+        </div>
+    </div>
+
+    <!-- Live Countdown + Promo Strip -->
+    <div class="bg-surface border-b border-zinc-800 py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2 font-mono">
+                <span class="w-2 h-2 bg-red-500 animate-ping"></span>
+                <span class="text-zinc-400 uppercase tracking-wider text-[11px]">CIERRE DE DROP:</span>
+                <span id="bfCountdown" class="bg-white text-black font-black px-2 py-0.5 tracking-widest">04:59:59</span>
+            </div>
+
+            <button onclick="openPromoModal(true)" class="bg-emerald-400 hover:bg-emerald-300 text-black font-black text-[11px] uppercase tracking-wider px-3 py-1 transition-all flex items-center gap-1.5">
+                <i class="fa-solid fa-ticket"></i>
+                <span>ACTIVAR $6.900 OFF EXTRA</span>
             </button>
         </div>
     </div>
 
-    <!-- Sticky Navbar -->
-    <header class="sticky top-0 z-40 bg-obsidian-950/95 backdrop-blur-xl border-b border-zinc-800 transition-all">
+    <!-- Sticky Architectural Header -->
+    <header class="sticky top-0 z-40 bg-void/95 backdrop-blur-md border-b border-zinc-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20 gap-4">
-                <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3 group shrink-0">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-white to-silver-600 p-[1.5px] shadow-silver-subtle group-hover:shadow-silver-glow transition-all overflow-hidden">
-                        <div class="w-full h-full bg-obsidian-950 rounded-[10px] flex items-center justify-center overflow-hidden">
-                            <img src="logo.png" alt="mrimportado23" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">
-                            <span style="display:none;" class="font-serif font-extrabold text-white text-lg tracking-tighter items-center justify-center">M23</span>
-                        </div>
+                <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3.5 group shrink-0">
+                    <div class="w-11 h-11 bg-surface border border-white/40 group-hover:border-white flex items-center justify-center overflow-hidden transition-all">
+                        <img src="logo.png" alt="mrimportado23" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-full object-cover">
+                        <span style="display:none;" class="font-display font-extrabold text-white text-lg">M23</span>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
-                            <h1 class="font-serif text-xl sm:text-2xl font-extrabold tracking-wider silver-gradient-text leading-none">
-                                mrimportado23
-                            </h1>
-                            <span class="hidden sm:inline-block bg-white text-obsidian-950 text-[9px] font-black uppercase px-1.5 py-0.5 rounded">BF26</span>
+                            <span class="font-display text-xl sm:text-2xl font-extrabold tracking-tight uppercase chrome-text leading-none">
+                                MRIMPORTADO23
+                            </span>
+                            <span class="hidden sm:inline-block border border-zinc-700 text-zinc-300 font-mono text-[10px] px-1.5 py-0.5">
+                                EST.23
+                            </span>
                         </div>
-                        <p class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 mt-1">100% Originales • Envío Express</p>
+                        <p class="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-400 mt-1">
+                            ARABIC &amp; DESIGNER ARCHIVE
+                        </p>
                     </div>
                 </a>
 
-                <nav class="hidden lg:flex items-center gap-6 text-xs font-bold uppercase tracking-wider text-zinc-300">
-                    <a href="#destacados" class="hover:text-white transition-colors">🔥 Top Ventas</a>
-                    <a href="#catalogo" class="hover:text-white transition-colors">Ofertas Black Friday</a>
-                    <a href="#como-comprar" class="hover:text-white transition-colors">Envíos</a>
-                </nav>
-
-                <div class="hidden md:flex flex-1 max-w-xs xl:max-w-sm">
+                <div class="hidden md:flex flex-1 max-w-sm">
                     <div class="relative w-full">
-                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
                         <input
                             type="text"
                             id="desktopSearchInput"
-                            placeholder="Buscá Hawas, 9PM, Club de Nuit..."
-                            class="w-full bg-obsidian-850 border border-zinc-700 focus:border-white rounded-full py-2 pl-10 pr-9 text-xs text-white placeholder-zinc-500 focus:outline-none transition-all"
+                            placeholder="BUSCAR FRASCO, MARCA O NOTA..."
+                            class="w-full bg-surface border border-zinc-800 focus:border-white py-2.5 pl-10 pr-8 text-xs font-mono text-white placeholder-zinc-600 focus:outline-none transition-all"
                         >
                         <button id="clearDesktopSearch" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
                             <i class="fa-solid fa-xmark"></i>
@@ -126,22 +157,22 @@
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 sm:gap-3">
+                <div class="flex items-center gap-2">
                     <button
                         onclick="openWhatsAppConfig()"
-                        title="Configurar WhatsApp y alertas"
-                        class="p-2.5 rounded-xl bg-obsidian-850 border border-zinc-800 hover:border-silver-400 text-zinc-400 hover:text-white transition-all text-sm"
+                        title="Configuración"
+                        class="w-10 h-10 bg-surface border border-zinc-800 hover:border-white text-zinc-400 hover:text-white flex items-center justify-center transition-all text-sm"
                     >
-                        <i class="fa-solid fa-gear"></i>
+                        <i class="fa-solid fa-sliders"></i>
                     </button>
 
                     <button
                         onclick="toggleCart(true)"
-                        class="relative flex items-center gap-2.5 bg-white hover:bg-silver-300 text-obsidian-950 font-black px-4 py-2.5 rounded-xl shadow-silver-glow transition-all active:scale-95"
+                        class="h-10 px-4 bg-white hover:bg-zinc-200 text-black font-black text-xs uppercase tracking-wider flex items-center gap-2.5 transition-all active:scale-95"
                     >
-                        <i class="fa-solid fa-bag-shopping text-base"></i>
-                        <span class="hidden sm:inline text-xs uppercase tracking-wider">Mi Pedido</span>
-                        <span id="cartBadgeCount" class="bg-obsidian-950 text-white text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span class="hidden sm:inline">BOLSA</span>
+                        <span id="cartBadgeCount" class="bg-black text-white font-mono text-xs px-2 py-0.5">
                             0
                         </span>
                     </button>
@@ -150,14 +181,14 @@
 
             <div class="md:hidden pb-3">
                 <div class="relative w-full">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 text-sm"></i>
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
                     <input
                         type="text"
                         id="mobileSearchInput"
-                        placeholder="Buscá Hawas, 9PM, Club de Nuit..."
-                        class="w-full bg-obsidian-850 border border-zinc-700 focus:border-white rounded-full py-2.5 pl-11 pr-10 text-sm text-white placeholder-zinc-500 focus:outline-none"
+                        placeholder="BUSCAR FRASCO, MARCA O NOTA..."
+                        class="w-full bg-surface border border-zinc-800 focus:border-white py-2.5 pl-10 pr-9 text-xs font-mono text-white placeholder-zinc-600 focus:outline-none"
                     >
-                    <button id="clearMobileSearch" onclick="clearSearch()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
+                    <button id="clearMobileSearch" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
@@ -165,259 +196,227 @@
         </div>
     </header>
 
-    <!-- Explosive Black Friday Hero Section -->
-    <section class="relative overflow-hidden border-b border-zinc-800 bg-obsidian-950">
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.16),_transparent_65%)] pointer-events-none"></div>
+    <!-- Brutalist Chrome Hero Section -->
+    <section class="relative overflow-hidden border-b border-zinc-800 grid-bg">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[760px] h-[340px] bg-white/10 blur-[140px] pointer-events-none"></div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
-            <div class="max-w-4xl mx-auto text-center">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-obsidian-950 text-xs font-black tracking-widest uppercase mb-5 shadow-silver-glow">
-                    <i class="fa-solid fa-bolt text-amber-500"></i>
-                    <span>EDICIÓN BLACK FRIDAY • ÚLTIMA UNIDAD POR FRASCO</span>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 relative z-10">
+            <div class="max-w-4xl">
+                <div class="inline-flex items-center gap-2.5 border border-white/30 bg-surface px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-200 mb-6">
+                    <span class="w-2 h-2 bg-emerald-400"></span>
+                    <span>BLACK FRIDAY 2026 // UNIDADES LIMITADAS</span>
                 </div>
 
-                <h2 class="text-4xl sm:text-6xl lg:text-7xl font-black text-white uppercase leading-[1.03] tracking-tight">
-                    HASTA <span class="silver-gradient-text">25% OFF</span><br>
-                    + <span class="text-emerald-400">$6.900 EXTRA</span>
-                </h2>
+                <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl font-extrabold uppercase leading-[0.95] tracking-tighter">
+                    <span class="chrome-text block">HASTA 25% OFF</span>
+                    <span class="text-white block mt-1">+ <span class="text-emerald-400">$6.900</span> EXTRA</span>
+                </h1>
 
-                <p class="mt-5 text-zinc-200 text-base sm:text-xl font-medium leading-relaxed max-w-2xl mx-auto">
-                    Los perfumes árabes e importados más virales al <strong class="text-white underline decoration-emerald-400 decoration-2 underline-offset-4">precio más bajo del año</strong>. Sellados en celofán y listos para salir hoy.
+                <p class="mt-6 text-zinc-300 text-base sm:text-xl font-medium max-w-2xl leading-relaxed">
+                    Los perfumes árabes e importados más virales al <strong class="text-white">precio más bajo del año</strong>. Todos cerrados en celofán y listos para salir hoy. <span class="text-red-400 font-bold">Unidades limitadas por lanzamiento.</span>
                 </p>
 
-                <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <a href="#catalogo" class="w-full sm:w-auto px-9 py-4 rounded-2xl bg-white hover:bg-silver-300 text-obsidian-950 font-black text-sm sm:text-base uppercase tracking-wider shadow-silver-glow transition-all flex items-center justify-center gap-2.5 active:scale-[0.98]">
-                        <span>APROVECHAR OFERTAS YA</span>
-                        <i class="fa-solid fa-fire text-red-600"></i>
+                <div class="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                    <a href="#catalogo" class="px-8 py-4 bg-white hover:bg-zinc-200 text-black font-black text-sm uppercase tracking-[0.15em] flex items-center justify-center gap-3 transition-all active:scale-[0.99]">
+                        <span>VER EL DROP AHORA</span>
+                        <i class="fa-solid fa-arrow-down-right"></i>
                     </a>
-                    <button onclick="openPromoModal(true)" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-black text-sm sm:text-base uppercase tracking-wider shadow-lg shadow-emerald-950/60 transition-all flex items-center justify-center gap-2.5 active:scale-[0.98]">
-                        <i class="fa-solid fa-ticket"></i>
-                        <span>DESBLOQUEAR $6.900 OFF</span>
+                    <button onclick="openPromoModal(true)" class="px-8 py-4 bg-surface hover:bg-zinc-900 border border-emerald-400 text-emerald-400 font-black text-sm uppercase tracking-[0.15em] flex items-center justify-center gap-2.5 transition-all">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>RECLAMAR $6.900 OFF</span>
                     </button>
                 </div>
+            </div>
 
-                <div class="mt-10 pt-7 border-t border-zinc-800 grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-xs text-white font-bold uppercase tracking-wide">
-                    <div class="flex items-center justify-center gap-2.5 bg-obsidian-900 border border-zinc-800 px-4 py-3.5 rounded-2xl">
-                        <i class="fa-solid fa-shield-check text-emerald-400 text-base"></i>
-                        <span>100% Originales Sellados</span>
+            <!-- Technical Specs Strip -->
+            <div class="mt-14 grid grid-cols-1 sm:grid-cols-3 border border-zinc-800 bg-void/90 divide-y sm:divide-y-0 sm:divide-x divide-zinc-800">
+                <div class="p-5 flex items-center gap-3.5">
+                    <span class="font-mono text-xs text-zinc-500">01</span>
+                    <div>
+                        <p class="text-xs font-black uppercase tracking-wider text-white">100% ORIGINALES SELLADOS</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Batch code verificable y celofán intacto.</p>
                     </div>
-                    <div class="flex items-center justify-center gap-2.5 bg-obsidian-900 border border-zinc-800 px-4 py-3.5 rounded-2xl">
-                        <i class="fa-solid fa-truck-fast text-white text-base"></i>
-                        <span>Despacho en 24hs a todo el país</span>
+                </div>
+                <div class="p-5 flex items-center gap-3.5">
+                    <span class="font-mono text-xs text-zinc-500">02</span>
+                    <div>
+                        <p class="text-xs font-black uppercase tracking-wider text-red-400">UNIDADES LIMITADAS</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">El primero que cierra por WhatsApp se lo lleva.</p>
                     </div>
-                    <div class="flex items-center justify-center gap-2.5 bg-obsidian-900 border border-zinc-800 px-4 py-3.5 rounded-2xl">
-                        <i class="fa-solid fa-fire-flame-curved text-red-500 text-base"></i>
-                        <span>Solo 1 unidad disponible por modelo</span>
+                </div>
+                <div class="p-5 flex items-center gap-3.5">
+                    <span class="font-mono text-xs text-zinc-500">03</span>
+                    <div>
+                        <p class="text-xs font-black uppercase tracking-wider text-emerald-400">DESPACHO EN 24 HS</p>
+                        <p class="text-[11px] text-zinc-400 mt-0.5">Envíos rápidos a toda Argentina.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Featured Highlights Section -->
-    <section id="destacados" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+    <!-- Featured Hot Drop Section -->
+    <section id="destacados" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-7 pb-4 border-b border-zinc-800">
             <div>
-                <span class="inline-block bg-red-600/20 border border-red-500/50 text-red-300 text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-md">
-                    Última unidad de cada uno
-                </span>
-                <h3 class="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight mt-1.5">🔥 Los Más Buscados del Black Friday</h3>
+                <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-red-500 font-bold">// LOS QUE PRIMERO VUELAN</p>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white mt-1">
+                    TOP 4 MÁS PEDIDOS
+                </h2>
             </div>
-            <p class="text-xs text-zinc-400 font-medium">El primero que confirma por WhatsApp se lo lleva.</p>
+            <span class="font-mono text-xs text-zinc-400">UNIDADES LIMITADAS</span>
         </div>
         <div id="featuredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </section>
 
-    <!-- Filter & Sort Controls Bar -->
-    <section id="catalogo" class="sticky top-20 z-30 bg-obsidian-950/95 backdrop-blur-md border-y border-zinc-800 py-3.5 mt-8">
+    <!-- Brutalist Filter & Sort Bar -->
+    <section id="catalogo" class="sticky top-20 z-30 bg-void/95 backdrop-blur-md border-y border-zinc-800 py-3.5 mt-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="filterContainer">
-                    <button onclick="setFilter('all')" data-filter="all" class="filter-btn active shrink-0 px-4 py-2 rounded-xl text-xs font-extrabold uppercase tracking-wide transition-all bg-white text-obsidian-950 shadow-silver-subtle">
-                        Todos
+                    <button onclick="setFilter('all')" data-filter="all" class="filter-btn active shrink-0 px-4 py-2 text-xs font-black uppercase tracking-wider transition-all bg-white text-black">
+                        TODOS [30]
                     </button>
-                    <button onclick="setFilter('Masculino')" data-filter="Masculino" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-white/50">
-                        <i class="fa-solid fa-mars mr-1.5 text-sky-400"></i>Masculino
+                    <button onclick="setFilter('Masculino')" data-filter="Masculino" class="filter-btn shrink-0 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all bg-surface text-zinc-300 border border-zinc-800 hover:border-white">
+                        MASCULINO
                     </button>
-                    <button onclick="setFilter('Femenino')" data-filter="Femenino" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-white/50">
-                        <i class="fa-solid fa-venus mr-1.5 text-rose-400"></i>Femenino
+                    <button onclick="setFilter('Femenino')" data-filter="Femenino" class="filter-btn shrink-0 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all bg-surface text-zinc-300 border border-zinc-800 hover:border-white">
+                        FEMENINO
                     </button>
-                    <button onclick="setFilter('Unisex')" data-filter="Unisex" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-white/50">
-                        <i class="fa-solid fa-venus-mars mr-1.5 text-silver-400"></i>Unisex
+                    <button onclick="setFilter('Unisex')" data-filter="Unisex" class="filter-btn shrink-0 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all bg-surface text-zinc-300 border border-zinc-800 hover:border-white">
+                        UNISEX
                     </button>
-                    <span class="text-zinc-700 mx-1 hidden sm:inline">|</span>
-                    <button onclick="setFilter('Dulce/Gourmand')" data-filter="Dulce/Gourmand" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-white/50">
-                        <i class="fa-solid fa-candy-cane mr-1.5 text-zinc-300"></i>Dulce / Gourmand
+                    <span class="text-zinc-800 mx-1 hidden sm:inline">/</span>
+                    <button onclick="setFilter('Dulce/Gourmand')" data-filter="Dulce/Gourmand" class="filter-btn shrink-0 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all bg-surface text-zinc-300 border border-zinc-800 hover:border-white">
+                        DULCE / GOURMAND
                     </button>
-                    <button onclick="setFilter('Fresco/Acuático')" data-filter="Fresco/Acuático" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-white/50">
-                        <i class="fa-solid fa-droplet mr-1.5 text-cyan-400"></i>Fresco / Acuático
+                    <button onclick="setFilter('Fresco/Acuático')" data-filter="Fresco/Acuático" class="filter-btn shrink-0 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all bg-surface text-zinc-300 border border-zinc-800 hover:border-white">
+                        FRESCO / ACUÁTICO
                     </button>
-                    <button onclick="setFilter('Amaderado/Especiado')" data-filter="Amaderado/Especiado" class="filter-btn shrink-0 px-4 py-2 rounded-xl text-xs font-bold tracking-wide transition-all bg-obsidian-850 text-zinc-300 border border-zinc-800 hover:border-white/50">
-                        <i class="fa-solid fa-fire-flame-curved mr-1.5 text-zinc-300"></i>Amaderado / Especiado
+                    <button onclick="setFilter('Amaderado/Especiado')" data-filter="Amaderado/Especiado" class="filter-btn shrink-0 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all bg-surface text-zinc-300 border border-zinc-800 hover:border-white">
+                        AMADERADO / ESPECIADO
                     </button>
                 </div>
 
                 <div class="flex items-center justify-end shrink-0">
-                    <select id="sortSelect" onchange="renderCatalog()" class="bg-obsidian-850 border border-zinc-700 text-white text-xs font-bold rounded-xl px-3.5 py-2 focus:outline-none focus:border-white">
-                        <option value="featured">Orden: Más Vendidos</option>
-                        <option value="discount-desc">Mayor Descuento %</option>
-                        <option value="price-asc">Precio: Menor a Mayor</option>
-                        <option value="price-desc">Precio: Mayor a Menor</option>
+                    <select id="sortSelect" onchange="renderCatalog()" class="bg-surface border border-zinc-800 text-white font-mono text-xs uppercase px-3.5 py-2 focus:outline-none focus:border-white">
+                        <option value="featured">ORDEN: MÁS BUSCADOS</option>
+                        <option value="discount-desc">MAYOR DESCUENTO %</option>
+                        <option value="price-asc">PRECIO: MENOR A MAYOR</option>
+                        <option value="price-desc">PRECIO: MAYOR A MENOR</option>
                     </select>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Main Product Catalog Grid -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div class="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+    <!-- Main Catalog Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-                <p class="text-[11px] uppercase tracking-[0.25em] text-emerald-400 font-black">Precios Promocionales Activos • 1 Unidad por Perfume</p>
-                <h3 class="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight mt-1">Catálogo Black Friday</h3>
+                <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-emerald-400 font-bold">// PRECIOS BLACK FRIDAY ACTIVOS</p>
+                <h2 class="font-display text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white mt-1">
+                    CATÁLOGO COMPLETO
+                </h2>
             </div>
-            <p class="text-xs text-zinc-400">Tocá <strong class="text-white">Comprar Ahora</strong> antes de que alguien más lo reserve.</p>
+            <p class="font-mono text-xs text-zinc-400">TOCÁ <strong class="text-white">[COMPRAR YA]</strong> PARA RESERVAR TU FRASCO</p>
         </div>
 
-        <div id="emptyState" class="hidden text-center py-20 px-4 bg-obsidian-900/50 border border-zinc-800 rounded-3xl">
-            <div class="w-16 h-16 rounded-2xl bg-obsidian-850 border border-silver-500/30 flex items-center justify-center mx-auto mb-4 text-silver-400 text-2xl">
-                <i class="fa-solid fa-spray-can-sparkles"></i>
-            </div>
-            <h3 class="text-xl font-black text-white uppercase">No encontramos fragancias con ese filtro</h3>
-            <p class="text-zinc-400 text-sm mt-2 max-w-md mx-auto">Probá buscando por otra marca o nota, o mirá todas las ofertas disponibles.</p>
-            <button onclick="resetFilters()" class="mt-6 px-6 py-3 rounded-xl bg-white text-obsidian-950 font-black text-xs uppercase tracking-wider hover:bg-silver-300 transition-all">
-                Ver Todas las Ofertas
+        <div id="emptyState" class="hidden text-center py-20 px-4 bg-surface border border-zinc-800">
+            <h3 class="font-display text-xl font-extrabold text-white uppercase">SIN RESULTADOS PARA ESA BÚSQUEDA</h3>
+            <p class="text-zinc-400 text-xs font-mono mt-2">PROBÁ CON OTRA MARCA O VOLVÉ A VER EL DROP COMPLETO.</p>
+            <button onclick="resetFilters()" class="mt-6 px-6 py-3 bg-white text-black font-black text-xs uppercase tracking-wider hover:bg-zinc-200 transition-all">
+                VER TODO EL CATÁLOGO
             </button>
         </div>
 
-        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
     </main>
 
-    <!-- How It Works / Urgency Strip -->
-    <section id="como-comprar" class="border-t border-zinc-800 bg-obsidian-900 py-14">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <p class="text-[11px] uppercase tracking-[0.25em] text-emerald-400 font-black">Sin Vueltas • En 1 Minuto</p>
-                <h3 class="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight mt-1">Asegurá tu Perfume Antes que Vuele</h3>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-obsidian-950 border border-zinc-800 rounded-3xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-white text-obsidian-950 font-black flex items-center justify-center mb-4">1</div>
-                    <h4 class="text-base font-black text-white uppercase">Tocá Comprar Ahora</h4>
-                    <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Elegí tus perfumes favoritos con descuento directo de Black Friday.</p>
-                </div>
-
-                <div class="bg-obsidian-950 border border-zinc-800 rounded-3xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-500 text-obsidian-950 font-black flex items-center justify-center mb-4">2</div>
-                    <h4 class="text-base font-black text-white uppercase">Sumá tus $6.900 OFF</h4>
-                    <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Activá el cupón de bienvenida y descontá $6.900 extra sobre el total.</p>
-                </div>
-
-                <div class="bg-obsidian-950 border border-zinc-800 rounded-3xl p-6">
-                    <div class="w-10 h-10 rounded-xl bg-white text-obsidian-950 font-black flex items-center justify-center mb-4">3</div>
-                    <h4 class="text-base font-black text-white uppercase">Confirmá por WhatsApp</h4>
-                    <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Te reservamos la última unidad al instante y lo despachamos a tu domicilio.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Footer -->
-    <footer class="bg-obsidian-950 border-t border-zinc-800">
+    <footer class="bg-surface border-t border-zinc-800 mt-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
                 <div>
                     <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-obsidian-900 border border-white/40 flex items-center justify-center overflow-hidden">
+                        <div class="w-9 h-9 bg-void border border-white/40 flex items-center justify-center overflow-hidden">
                             <img src="logo.png" alt="mrimportado23" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" class="w-full h-full object-cover">
-                            <span style="display:none;" class="font-serif font-bold text-white text-sm">M23</span>
+                            <span style="display:none;" class="font-display font-bold text-white text-sm">M23</span>
                         </div>
-                        <span class="font-serif text-xl font-extrabold silver-gradient-text">mrimportado23</span>
+                        <span class="font-display text-xl font-extrabold uppercase chrome-text">MRIMPORTADO23</span>
                     </div>
                     <p class="text-zinc-400 text-xs mt-3 leading-relaxed max-w-sm">
-                        Especialistas en perfumería árabe e importada en Argentina desde 2023. Lattafa, Armaf, Rasasi, Afnan, Zimaya, Moschino, Dumont y Rayhaan 100% originales.
+                        Perfumería árabe e importada en Argentina desde 2023. Lattafa, Armaf, Rasasi, Afnan, Zimaya, Moschino, Dumont y Rayhaan 100% originales.
                     </p>
                 </div>
 
-                <div class="flex flex-col sm:flex-row md:justify-center gap-4 text-xs text-zinc-300 font-semibold">
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-shield-halved text-emerald-400 text-base"></i>
-                        <span>Autenticidad Garantizada</span>
-                    </div>
-                    <div class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-truck text-white text-base"></i>
-                        <span>Correo Argentino / Andreani</span>
-                    </div>
+                <div class="flex flex-col sm:flex-row md:justify-center gap-5 font-mono text-xs text-zinc-300">
+                    <span>[✓] 100% ORIGINALES</span>
+                    <span>[✓] ENVÍOS A TODO EL PAÍS</span>
                 </div>
 
                 <div class="md:text-right">
-                    <button onclick="openDirectWhatsApp()" class="inline-flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all">
+                    <button onclick="openDirectWhatsApp()" class="inline-flex items-center gap-2.5 bg-emerald-400 hover:bg-emerald-300 text-black px-5 py-3 text-xs font-black uppercase tracking-wider transition-all">
                         <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span>Pedir Asesoramiento</span>
+                        <span>CONSULTAR POR WHATSAPP</span>
                     </button>
-                    <p class="text-[11px] text-zinc-500 mt-3">© 2023 - 2026 mrimportado23 Argentina. Todos los derechos reservados.</p>
+                    <p class="font-mono text-[10px] text-zinc-500 mt-3">© 2023 - 2026 MRIMPORTADO23 ARGENTINA.</p>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Black Friday Welcome Discount Pop-up Modal ($6.900 OFF + Email Capture) -->
-    <div id="welcomePromoModal" onclick="closePromoModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div class="relative max-w-md w-full bg-obsidian-900 border-2 border-white/40 rounded-3xl p-7 sm:p-8 shadow-silver-glow overflow-hidden animate-pop-in" onclick="event.stopPropagation()">
-            <div class="absolute -top-20 -right-20 w-48 h-48 bg-white/15 blur-3xl rounded-full pointer-events-none"></div>
-            <div class="absolute -bottom-20 -left-20 w-48 h-48 bg-emerald-500/15 blur-3xl rounded-full pointer-events-none"></div>
-
-            <button onclick="closePromoModal()" aria-label="Cerrar promoción" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-obsidian-850 border border-zinc-700 text-zinc-400 hover:text-white hover:border-white flex items-center justify-center transition-all">
+    <!-- Welcome Promo Pop-up ($6.900 OFF + Email Capture) -->
+    <div id="welcomePromoModal" onclick="closePromoModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="relative max-w-md w-full bg-surface border-2 border-white p-7 sm:p-8 shadow-2xl animate-pop-in" onclick="event.stopPropagation()">
+            <button onclick="closePromoModal()" aria-label="Cerrar" class="absolute top-4 right-4 w-8 h-8 bg-void border border-zinc-700 text-zinc-400 hover:text-white hover:border-white flex items-center justify-center transition-all">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <div class="text-center relative z-10">
-                <span class="inline-block px-3.5 py-1 rounded-full bg-white text-obsidian-950 text-[10px] font-black uppercase tracking-[0.2em]">
+            <div class="text-center">
+                <span class="inline-block px-3 py-1 bg-white text-black font-mono text-[10px] font-black uppercase tracking-[0.2em]">
                     ⚡ BONUS BLACK FRIDAY
                 </span>
 
-                <h3 class="text-4xl sm:text-5xl font-black text-white mt-3 leading-none tracking-tight">
+                <h3 class="font-display text-4xl sm:text-5xl font-extrabold text-white mt-4 leading-none">
                     <span class="text-emerald-400">$ 6.900 OFF</span>
                 </h3>
-                <p class="text-sm font-extrabold text-white uppercase tracking-wide mt-2">Acumulable con los descuentos</p>
+                <p class="font-mono text-xs font-bold text-white uppercase tracking-wider mt-2">
+                    ACUMULABLE CON LOS DESCUENTOS DEL DROP
+                </p>
 
-                <p class="text-xs text-zinc-300 mt-2.5 leading-relaxed max-w-xs mx-auto">
-                    Dejá tu email ahora y activá el cupón <strong class="text-white">M23BIENVENIDA</strong> antes de que vuele la última unidad.
+                <p class="text-xs text-zinc-400 mt-3 leading-relaxed">
+                    Ingresá tu email para desbloquear el cupón <strong class="text-white">M23BIENVENIDA</strong> antes de que se agoten las unidades limitadas.
                 </p>
 
                 <form onsubmit="activateWelcomePromo(event)" class="mt-5 space-y-3 text-left">
                     <div>
-                        <label for="promoEmailInput" class="sr-only">Tu correo electrónico</label>
-                        <div class="relative">
-                            <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
-                            <input
-                                type="email"
-                                id="promoEmailInput"
-                                required
-                                placeholder="Ingresá tu email (ej: tuemail@gmail.com)"
-                                class="w-full bg-obsidian-950 border border-zinc-700 focus:border-white rounded-xl py-3.5 pl-10 pr-4 text-xs text-white placeholder-zinc-500 focus:outline-none"
-                            >
-                        </div>
-                        <p id="promoEmailError" class="hidden text-[11px] text-rose-400 mt-1.5">Ingresá un correo válido para activar tus $6.900 OFF.</p>
+                        <input
+                            type="email"
+                            id="promoEmailInput"
+                            required
+                            placeholder="TU EMAIL (EJ: NOMBRE@GMAIL.COM)"
+                            class="w-full bg-void border border-zinc-700 focus:border-white py-3.5 px-4 font-mono text-xs text-white placeholder-zinc-600 focus:outline-none"
+                        >
+                        <p id="promoEmailError" class="hidden text-[11px] text-red-400 font-mono mt-1.5">INGRESÁ UN EMAIL VÁLIDO.</p>
                     </div>
 
-                    <button type="submit" class="w-full py-4 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-black text-xs uppercase tracking-wider shadow-lg transition-all active:scale-[0.99]">
-                        QUIERO MIS $ 6.900 OFF AHORA
+                    <button type="submit" class="w-full py-4 px-5 bg-emerald-400 hover:bg-emerald-300 text-black font-black text-xs uppercase tracking-[0.15em] transition-all">
+                        DESBLOQUEAR MIS $ 6.900 OFF
                     </button>
                 </form>
 
-                <button onclick="closePromoModal()" class="w-full mt-3 py-1.5 text-[11px] text-zinc-500 hover:text-zinc-300 transition-colors">
-                    No gracias, prefiero pagar precio lleno
+                <button onclick="closePromoModal()" class="w-full mt-3 py-1.5 font-mono text-[10px] uppercase text-zinc-500 hover:text-zinc-300">
+                    CONTINUAR SIN DESCUENTO
                 </button>
             </div>
         </div>
     </div>
 
     <!-- Quick View Modal -->
-    <div id="quickViewModal" onclick="closeQuickView()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
-        <div class="bg-obsidian-900 border border-silver-500/30 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative" onclick="event.stopPropagation()">
-            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-obsidian-850/90 border border-zinc-700 text-zinc-300 hover:text-white hover:border-white flex items-center justify-center transition-all">
+    <div id="quickViewModal" onclick="closeQuickView()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-sm">
+        <div class="bg-surface border border-white/40 max-w-2xl w-full overflow-hidden shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-10 w-9 h-9 bg-void border border-zinc-700 text-zinc-300 hover:text-white hover:border-white flex items-center justify-center">
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-12"></div>
@@ -425,67 +424,58 @@
     </div>
 
     <!-- Shopping Cart Slide-Over Drawer -->
-    <div id="cartDrawerBackdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm transition-opacity"></div>
-    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-obsidian-900 border-l border-zinc-700 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="p-5 border-b border-zinc-800 flex items-center justify-between bg-obsidian-950">
-            <div class="flex items-center gap-3">
-                <i class="fa-solid fa-bag-shopping text-white text-lg"></i>
-                <div>
-                    <h3 class="font-black text-lg text-white uppercase tracking-tight">Tu Pedido Black Friday</h3>
-                    <p class="text-[11px] text-red-400 font-bold">⚠️ Última unidad • Reservala ya por WhatsApp</p>
-                </div>
+    <div id="cartDrawerBackdrop" onclick="toggleCart(false)" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-surface border-l border-zinc-700 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-5 border-b border-zinc-800 flex items-center justify-between bg-void">
+            <div>
+                <h3 class="font-display font-extrabold text-lg text-white uppercase">TU PEDIDO BLACK FRIDAY</h3>
+                <p class="font-mono text-[11px] text-red-400 font-bold">⚠️ UNIDADES LIMITADAS • CERRÁ POR WHATSAPP</p>
             </div>
-            <button onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-obsidian-850 border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center">
+            <button onclick="toggleCart(false)" class="w-9 h-9 bg-surface border border-zinc-800 text-zinc-400 hover:text-white flex items-center justify-center">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
-        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3.5"></div>
 
-        <div id="cartFooter" class="p-5 border-t border-zinc-800 bg-obsidian-950 space-y-4">
-            <div id="promoActiveBanner" class="hidden items-center justify-between bg-emerald-500/15 border border-emerald-500/40 rounded-xl px-3.5 py-2 text-xs">
-                <span class="text-emerald-300 font-bold flex items-center gap-2">
-                    <i class="fa-solid fa-tag"></i>
-                    <span>Cupón Black Friday aplicado</span>
-                </span>
-                <span class="font-black text-emerald-400">- $ 6.900</span>
+        <div id="cartFooter" class="p-5 border-t border-zinc-800 bg-void space-y-4">
+            <div id="promoActiveBanner" class="hidden items-center justify-between bg-emerald-400/10 border border-emerald-400 px-3.5 py-2 text-xs">
+                <span class="text-emerald-400 font-mono font-bold">CUPÓN M23BIENVENIDA</span>
+                <span class="font-mono font-black text-emerald-400">- $ 6.900</span>
             </div>
 
             <div class="space-y-2.5">
-                <input type="text" id="customerNameInput" placeholder="Tu nombre (para reservar la última unidad)" class="w-full bg-obsidian-850 border border-zinc-700 focus:border-white rounded-xl px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none">
-                <select id="shippingMethodInput" class="w-full bg-obsidian-850 border border-zinc-700 focus:border-white rounded-xl px-3.5 py-2 text-xs text-zinc-200 focus:outline-none">
-                    <option value="Envío a domicilio (Todo el país)">🚚 Envío a domicilio (Todo el país)</option>
-                    <option value="Retiro en sucursal de correo">📦 Retiro en sucursal de correo</option>
-                    <option value="Coordinar punto de entrega">🤝 Coordinar punto de entrega</option>
+                <input type="text" id="customerNameInput" placeholder="TU NOMBRE (PARA RESERVAR EL FRASCO)" class="w-full bg-surface border border-zinc-800 focus:border-white px-3.5 py-2.5 font-mono text-xs text-white placeholder-zinc-600 focus:outline-none">
+                <select id="shippingMethodInput" class="w-full bg-surface border border-zinc-800 focus:border-white px-3.5 py-2.5 font-mono text-xs text-zinc-200 focus:outline-none">
+                    <option value="Envío a domicilio (Todo el país)">ENVÍO A DOMICILIO (TODO EL PAÍS)</option>
+                    <option value="Retiro en sucursal de correo">RETIRO EN SUCURSAL DE CORREO</option>
+                    <option value="Coordinar punto de entrega">COORDINAR PUNTO DE ENTREGA</option>
                 </select>
             </div>
 
             <div class="space-y-1.5 pt-2 border-t border-zinc-800 text-sm">
-                <div class="flex justify-between text-zinc-300 text-xs">
-                    <span>Tu ahorro total hoy:</span>
+                <div class="flex justify-between font-mono text-zinc-400 text-xs">
+                    <span>AHORRO TOTAL:</span>
                     <span id="cartTotalSavings" class="text-emerald-400 font-black">$ 0</span>
                 </div>
                 <div class="flex justify-between items-baseline pt-1">
-                    <span class="font-bold text-white uppercase text-xs">Total Final:</span>
-                    <span id="cartTotalAmount" class="text-2xl font-black silver-gradient-text">$ 0</span>
+                    <span class="font-mono font-bold text-white uppercase text-xs">TOTAL FINAL:</span>
+                    <span id="cartTotalAmount" class="font-display text-2xl font-extrabold chrome-text">$ 0</span>
                 </div>
             </div>
 
-            <button onclick="checkoutWhatsApp()" class="w-full py-4 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-lg transition-all active:scale-[0.99]">
-                <i class="fa-brands fa-whatsapp text-xl"></i>
-                <span>ASEGURAR PEDIDO POR WHATSAPP</span>
+            <button onclick="checkoutWhatsApp()" class="w-full py-4 px-5 bg-emerald-400 hover:bg-emerald-300 text-black font-black text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-2.5 transition-all active:scale-[0.99]">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>PEDIR AHORA POR WHATSAPP</span>
             </button>
         </div>
     </aside>
 
-    <!-- Configuration Modal (WhatsApp + Email Webhook) -->
-    <div id="waConfigModal" onclick="closeWhatsAppConfig()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-obsidian-900 border border-silver-500/30 rounded-3xl max-w-md w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
+    <!-- Configuration Modal -->
+    <div id="waConfigModal" onclick="closeWhatsAppConfig()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-surface border border-zinc-700 max-w-md w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-black text-white uppercase flex items-center gap-2">
-                    <i class="fa-solid fa-sliders text-silver-400"></i>
-                    Configuración de Tienda
-                </h3>
+                <h3 class="font-display text-base font-extrabold text-white uppercase">CONFIGURACIÓN</h3>
                 <button onclick="closeWhatsAppConfig()" class="text-zinc-400 hover:text-white">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
@@ -493,82 +483,80 @@
 
             <div class="space-y-4">
                 <div>
-                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">WhatsApp de recepción (con 549)</label>
-                    <input type="text" id="waPhoneInput" value="5491169755360" class="w-full bg-obsidian-850 border border-zinc-700 focus:border-white rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
+                    <label class="block font-mono text-[11px] text-zinc-400 uppercase mb-1.5">WHATSAPP DE RECEPCIÓN (CON 549)</label>
+                    <input type="text" id="waPhoneInput" value="5491169755360" class="w-full bg-void border border-zinc-700 focus:border-white px-4 py-2.5 font-mono text-xs text-white focus:outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-zinc-300 mb-1">Webhook de Emails (Google Apps Script)</label>
-                    <p class="text-[11px] text-zinc-400 mb-1.5">Conectado a tu script de Gmail para enviar recordatorios de carrito abandonado.</p>
-                    <input type="url" id="emailWebhookInput" placeholder="https://script.google.com/macros/s/..." class="w-full bg-obsidian-850 border border-zinc-700 focus:border-white rounded-xl px-4 py-2 text-xs text-white focus:outline-none">
+                    <label class="block font-mono text-[11px] text-zinc-400 uppercase mb-1">WEBHOOK DE EMAILS (GOOGLE APPS SCRIPT)</label>
+                    <input type="url" id="emailWebhookInput" placeholder="https://script.google.com/macros/s/..." class="w-full bg-void border border-zinc-700 focus:border-white px-4 py-2.5 font-mono text-xs text-white focus:outline-none">
                 </div>
             </div>
 
             <div class="flex justify-end gap-2.5 mt-6">
-                <button onclick="closeWhatsAppConfig()" class="px-4 py-2 rounded-xl bg-obsidian-850 text-zinc-300 text-xs font-medium hover:bg-zinc-800">Cancelar</button>
-                <button onclick="saveWhatsAppConfig()" class="px-5 py-2 rounded-xl bg-white text-obsidian-950 text-xs font-black hover:bg-silver-300">Guardar</button>
+                <button onclick="closeWhatsAppConfig()" class="px-4 py-2 bg-void border border-zinc-800 text-zinc-300 font-mono text-xs uppercase">CANCELAR</button>
+                <button onclick="saveWhatsAppConfig()" class="px-5 py-2 bg-white text-black font-black text-xs uppercase">GUARDAR</button>
             </div>
         </div>
     </div>
 
     <!-- Photo Customization Modal -->
-    <div id="photoEditModal" onclick="closePhotoEditModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-obsidian-900 border border-silver-500/30 rounded-3xl max-w-md w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
+    <div id="photoEditModal" onclick="closePhotoEditModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-surface border border-zinc-700 max-w-md w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="text-lg font-black text-white uppercase flex items-center gap-2">
-                    <i class="fa-solid fa-camera text-silver-400"></i>
-                    Personalizar Foto del Perfume
-                </h3>
+                <h3 class="font-display text-base font-extrabold text-white uppercase">EDITAR FOTO</h3>
                 <button onclick="closePhotoEditModal()" class="text-zinc-400 hover:text-white">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <p id="photoEditSubtitle" class="text-xs text-silver-300 font-medium mb-4"></p>
+            <p id="photoEditSubtitle" class="font-mono text-xs text-zinc-400 mb-4"></p>
 
             <div class="space-y-4">
-                <div class="bg-white rounded-2xl p-3 h-40 flex items-center justify-center border border-zinc-700">
+                <div class="bg-white p-3 h-40 flex items-center justify-center">
                     <img id="photoEditPreview" src="" alt="Vista previa" class="max-h-full max-w-full object-contain">
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">Subir foto desde tu celular o PC:</label>
-                    <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-obsidian-850 hover:bg-zinc-800 border border-dashed border-silver-500/50 text-silver-300 text-xs font-semibold cursor-pointer transition-all">
+                    <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-void hover:bg-zinc-900 border border-dashed border-zinc-600 text-white font-mono text-xs uppercase cursor-pointer">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
-                        <span>Seleccionar archivo de imagen</span>
+                        <span>SUBIR ARCHIVO</span>
                         <input type="file" id="photoFileInput" accept="image/*" class="hidden" onchange="handleLocalPhotoUpload(event)">
                     </label>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-medium text-zinc-300 mb-1.5">O pegar enlace (URL) de imagen:</label>
-                    <input type="url" id="photoUrlInput" placeholder="https://..." oninput="previewPhotoUrl(this.value)" class="w-full bg-obsidian-850 border border-zinc-700 focus:border-white rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none">
+                    <input type="url" id="photoUrlInput" placeholder="O PEGAR URL DE IMAGEN..." oninput="previewPhotoUrl(this.value)" class="w-full bg-void border border-zinc-700 focus:border-white px-3.5 py-2 font-mono text-xs text-white focus:outline-none">
                 </div>
             </div>
 
             <div class="flex items-center justify-between gap-2.5 mt-6 pt-4 border-t border-zinc-800">
-                <button onclick="resetCustomPhoto()" class="px-3.5 py-2 rounded-xl bg-obsidian-850 hover:bg-rose-950/50 text-zinc-400 hover:text-rose-300 text-xs font-medium transition-all">
-                    Restaurar original
-                </button>
+                <button onclick="resetCustomPhoto()" class="px-3.5 py-2 bg-void text-zinc-400 hover:text-red-400 font-mono text-xs uppercase">RESTAURAR</button>
                 <div class="flex gap-2">
-                    <button onclick="closePhotoEditModal()" class="px-4 py-2 rounded-xl bg-obsidian-850 text-zinc-300 text-xs font-medium hover:bg-zinc-800">Cancelar</button>
-                    <button onclick="saveCustomPhoto()" class="px-5 py-2 rounded-xl bg-white text-obsidian-950 text-xs font-black hover:bg-silver-300">Guardar Foto</button>
+                    <button onclick="closePhotoEditModal()" class="px-4 py-2 bg-void border border-zinc-800 text-zinc-300 font-mono text-xs uppercase">CANCELAR</button>
+                    <button onclick="saveCustomPhoto()" class="px-5 py-2 bg-white text-black font-black text-xs uppercase">GUARDAR</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Custom Toast Notification -->
+    <!-- Custom Toast -->
     <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-        <div class="bg-white text-obsidian-950 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-black uppercase tracking-wide">
-            <i class="fa-solid fa-circle-check text-emerald-600 text-base"></i>
-            <span id="toastMessage">Producto agregado</span>
+        <div class="bg-white text-black px-5 py-3 shadow-2xl flex items-center gap-3 font-mono text-xs font-black uppercase tracking-wider">
+            <i class="fa-solid fa-check text-emerald-600"></i>
+            <span id="toastMessage">RESERVADO EN TU BOLSA</span>
         </div>
     </div>
 
     <script>
-        const DEFAULT_TITLE = 'BLACK FRIDAY | mrimportado23 • Perfumes Árabes e Importados';
-        const DEFAULT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbzqjRbIDWL4LRHpJK9dFugEeHP09fWxwKxmA-fPOZJLs16b2qAQamacS5HDR7rkqq22/exec';
+        const DEFAULT_TITLE = 'MRIMPORTADO23 // BLACK FRIDAY DROP';
+        const DEFAULT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxRSXa0h2yMI9EY8ijVOt-5OoPoCDwr8K6wAbtJvsI_eiznJMYygHMasUWhOOAez05A/exec';
         const FIRST_PURCHASE_DISCOUNT = 6900;
+
+        // Limpia automáticamente el enlace viejo de Apps Script si había quedado guardado en el navegador
+        const savedWebhook = localStorage.getItem('mrimportado23_email_webhook');
+        if (savedWebhook && savedWebhook.includes('AKfycbzqjRbIDWL4LRHpJK9dFugEeHP09fWxwKxmA-fPOZJLs16b2qAQamacS5HDR7rkqq22')) {
+            localStorage.removeItem('mrimportado23_email_webhook');
+        }
 
         let WHATSAPP_NUMBER = localStorage.getItem('mrimportado23_wa') || '5491169755360';
         let EMAIL_WEBHOOK_URL = localStorage.getItem('mrimportado23_email_webhook') || DEFAULT_WEBHOOK;
@@ -579,7 +567,6 @@
         let pendingPhotoData = '';
         let tabBlinkInterval = null;
 
-        // Black Friday Countdown Timer (Persistent 5-hour urgency window)
         function initBlackFridayTimer() {
             const KEY = 'mrimportado23_bf_end';
             let endTime = Number(localStorage.getItem(KEY));
@@ -644,12 +631,11 @@
         let searchQuery = '';
         let cart = JSON.parse(localStorage.getItem('mrimportado23_cart')) || [];
 
-        // Dynamic Browser Tab Retention (PC / Desktop)
         function startTabAlert() {
             if (tabBlinkInterval) return;
             const messages = cart.length > 0
-                ? ['¡Volvé a completar tu carrito! | mrimportado23', 'Estás a 1 paso de tu perfume | mrimportado23']
-                : ['¡BLACK FRIDAY: $6.900 OFF esperando! | mrimportado23', '¡Última unidad disponible! | mrimportado23'];
+                ? ['⚠️ ¡VOLVÉ A COMPLETAR TU PEDIDO! | MRIMPORTADO23', '🔥 UNIDADES LIMITADAS RESERVADAS | MRIMPORTADO23']
+                : ['⚡ BLACK FRIDAY: $6.900 OFF | MRIMPORTADO23', '⚠️ UNIDADES LIMITADAS EN TODO | MRIMPORTADO23'];
             let idx = 0;
             document.title = messages[0];
             tabBlinkInterval = setInterval(() => {
@@ -667,14 +653,10 @@
         }
 
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden) {
-                startTabAlert();
-            } else {
-                stopTabAlert();
-            }
+            if (document.hidden) startTabAlert();
+            else stopTabAlert();
         });
 
-        // Google Apps Script Webhook Sync for Automated Cart Recovery Emails
         function syncLeadEvent(eventType, extraData = {}) {
             if (!EMAIL_WEBHOOK_URL || !CUSTOMER_EMAIL) return;
             const cartSummary = cart.map(item => {
@@ -741,12 +723,12 @@
             }
         }
 
-        function renderPhotoBox(perfume, sizeClass = 'h-56') {
+        function renderPhotoBox(perfume, sizeClass = 'h-52') {
             const candidates = getCandidatePaths(perfume);
             const firstSrc = candidates[0] || '';
             const encodedCandidates = JSON.stringify(candidates).replace(/"/g, '&quot;');
             return `
-                <div class="relative ${sizeClass} bg-white rounded-2xl p-4 flex items-center justify-center overflow-hidden border border-zinc-200/80">
+                <div class="relative ${sizeClass} bg-white p-4 flex items-center justify-center overflow-hidden">
                     <img
                         src="${firstSrc}"
                         data-candidates="${encodedCandidates}"
@@ -757,8 +739,7 @@
                     >
                     <div class="hidden flex-col items-center justify-center text-zinc-500 text-center px-2">
                         <i class="fa-solid fa-bottle-droplet text-2xl mb-1.5 text-zinc-400"></i>
-                        <span class="text-[11px] font-medium text-zinc-600">${perfume.brand}</span>
-                        <span class="text-[10px] text-zinc-400 truncate max-w-[180px]">${perfume.file}</span>
+                        <span class="font-mono text-[11px] font-bold text-zinc-700">${perfume.brand}</span>
                     </div>
                 </div>
             `;
@@ -813,7 +794,7 @@
             syncLeadEvent('coupon_unlocked');
             closePromoModal();
             updateCartUI();
-            showToast('¡Cupón $6.900 OFF activado!');
+            showToast('CUPÓN $6.900 OFF ACTIVADO');
         }
 
         function setFilter(filter) {
@@ -822,10 +803,9 @@
                 const isActive = btn.dataset.filter === filter;
                 btn.classList.toggle('active', isActive);
                 btn.classList.toggle('bg-white', isActive);
-                btn.classList.toggle('text-obsidian-950', isActive);
-                btn.classList.toggle('font-extrabold', isActive);
-                btn.classList.toggle('shadow-silver-subtle', isActive);
-                btn.classList.toggle('bg-obsidian-850', !isActive);
+                btn.classList.toggle('text-black', isActive);
+                btn.classList.toggle('font-black', isActive);
+                btn.classList.toggle('bg-surface', !isActive);
                 btn.classList.toggle('text-zinc-300', !isActive);
                 btn.classList.toggle('font-bold', !isActive);
                 btn.classList.toggle('border', !isActive);
@@ -854,51 +834,55 @@
             const disc = calcDiscount(p.price, p.oldPrice);
             const savedMoney = p.oldPrice && p.oldPrice > p.price ? p.oldPrice - p.price : 0;
             return `
-                <article class="group bg-obsidian-900 border border-zinc-800 hover:border-white/60 rounded-3xl p-4 flex flex-col justify-between transition-all hover:shadow-silver-subtle">
+                <article class="group bg-surface border border-zinc-800 hover:border-white flex flex-col justify-between transition-all">
                     <div>
                         <div class="relative">
                             ${renderPhotoBox(p, 'h-52')}
                             ${disc > 0 ? `
-                                <div class="absolute top-2.5 left-2.5 flex flex-col gap-1">
-                                    <span class="bg-obsidian-950 text-white text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded">BLACK FRIDAY</span>
-                                    <span class="bg-emerald-500 text-obsidian-950 text-xs font-black px-2.5 py-0.5 rounded-full shadow">-${disc}% OFF</span>
+                                <div class="absolute top-2.5 left-2.5 flex items-center gap-1">
+                                    <span class="bg-black text-white font-mono text-[10px] font-black px-2 py-0.5">-${disc}%</span>
                                 </div>
                             ` : ''}
-                            <button onclick="openPhotoEdit(${p.id})" title="Cambiar foto" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-obsidian-900/80 hover:bg-obsidian-950 text-zinc-200 hover:text-white border border-zinc-700/70 flex items-center justify-center text-xs transition-all">
+                            <button onclick="openPhotoEdit(${p.id})" title="Editar foto" class="absolute top-2.5 right-2.5 w-7 h-7 bg-black/80 hover:bg-black text-white border border-zinc-700 flex items-center justify-center text-[11px] transition-all">
                                 <i class="fa-solid fa-camera"></i>
                             </button>
-                            <span class="absolute bottom-2.5 left-2.5 right-2.5 text-center bg-red-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full shadow-lg flex items-center justify-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
-                                <span>¡ÚLTIMA UNIDAD DISPONIBLE!</span>
-                            </span>
+                            <div class="bg-red-600 text-white font-mono text-[10px] font-black uppercase tracking-wider px-3 py-1 flex items-center justify-between">
+                                <span class="flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 bg-white animate-ping"></span>
+                                    <span>ÚLTIMA UNIDAD</span>
+                                </span>
+                                <span>1/1</span>
+                            </div>
                         </div>
 
-                        <div class="mt-4 flex items-center justify-between gap-2 text-[11px]">
-                            <span class="uppercase tracking-wider text-silver-400 font-extrabold">${p.brand}</span>
-                            <span class="px-2.5 py-0.5 rounded-full bg-obsidian-850 border border-zinc-800 text-zinc-300 font-medium">${p.gender} • ${p.subFamily}</span>
-                        </div>
+                        <div class="p-4 pb-2">
+                            <div class="flex items-center justify-between gap-2 font-mono text-[10px] text-zinc-400 uppercase">
+                                <span class="text-white font-bold">${p.brand}</span>
+                                <span>${p.gender} // ${p.subFamily}</span>
+                            </div>
 
-                        <h3 onclick="openQuickView(${p.id})" class="mt-1.5 text-base font-extrabold text-white group-hover:text-silver-300 cursor-pointer line-clamp-1">
-                            ${p.name}
-                        </h3>
-                        <p class="mt-1 text-xs text-zinc-400 line-clamp-2">${p.shortNotes}</p>
+                            <h3 onclick="openQuickView(${p.id})" class="mt-1.5 text-base font-black uppercase tracking-tight text-white group-hover:underline cursor-pointer line-clamp-1">
+                                ${p.name}
+                            </h3>
+                            <p class="mt-1 text-xs text-zinc-400 line-clamp-2">${p.shortNotes}</p>
+                        </div>
                     </div>
 
-                    <div class="mt-4 pt-3 border-t border-zinc-800">
+                    <div class="p-4 pt-3 border-t border-zinc-800/80">
                         <div class="flex items-end justify-between gap-2 mb-3">
                             <div>
-                                ${p.oldPrice ? `<span class="block text-xs text-zinc-500 line-through font-medium">${formatARS(p.oldPrice)}</span>` : ''}
-                                <span class="text-xl font-black text-white leading-none">${formatARS(p.price)}</span>
-                                ${savedMoney > 0 ? `<span class="block text-[11px] text-emerald-400 font-bold mt-1">Ahorrás ${formatARS(savedMoney)}</span>` : ''}
+                                ${p.oldPrice ? `<span class="block font-mono text-xs text-zinc-500 line-through">${formatARS(p.oldPrice)}</span>` : ''}
+                                <span class="font-display text-xl font-extrabold text-white leading-none">${formatARS(p.price)}</span>
+                                ${savedMoney > 0 ? `<span class="block font-mono text-[10px] text-emerald-400 font-bold mt-1">AHORRÁS ${formatARS(savedMoney)}</span>` : ''}
                             </div>
-                            <button onclick="openQuickView(${p.id})" class="text-xs text-zinc-400 hover:text-white underline underline-offset-4 font-medium">
-                                Ver notas
+                            <button onclick="openQuickView(${p.id})" class="font-mono text-[10px] uppercase text-zinc-400 hover:text-white underline">
+                                NOTAS +
                             </button>
                         </div>
 
-                        <button onclick="buyNow(${p.id})" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-silver-300 text-obsidian-950 font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-silver-subtle transition-all active:scale-[0.98]">
-                            <i class="fa-solid fa-bolt"></i>
-                            <span>COMPRAR AHORA</span>
+                        <button onclick="buyNow(${p.id})" class="w-full py-3 px-4 bg-white hover:bg-zinc-200 text-black font-black text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                            <span>COMPRAR YA</span>
+                            <i class="fa-solid fa-bolt text-[11px]"></i>
                         </button>
                     </div>
                 </article>
@@ -959,38 +943,34 @@
             if (!p) return;
             const disc = calcDiscount(p.price, p.oldPrice);
             document.getElementById('quickViewContent').innerHTML = `
-                <div class="md:col-span-5 bg-obsidian-950 p-5 flex flex-col justify-center">
+                <div class="md:col-span-5 bg-void p-5 flex flex-col justify-center border-b md:border-b-0 md:border-r border-zinc-800">
                     ${renderPhotoBox(p, 'h-60')}
                 </div>
                 <div class="md:col-span-7 p-6 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="flex items-center gap-2 text-xs text-silver-400 font-extrabold uppercase tracking-wider">
-                                <span>${p.brand}</span>
-                                <span>•</span>
-                                <span class="text-zinc-400">${p.gender}</span>
-                            </div>
-                            <span class="bg-red-600 text-white text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full">Última unidad</span>
+                        <div class="flex items-center justify-between gap-2 font-mono text-xs">
+                            <span class="text-white font-bold uppercase">${p.brand} // ${p.gender}</span>
+                            <span class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5">ÚLTIMA UNIDAD</span>
                         </div>
-                        <h3 class="text-2xl font-black text-white mt-1.5">${p.name}</h3>
-                        <p class="text-xs text-zinc-400 mt-1">${p.subFamily} (${p.family})</p>
+                        <h3 class="font-display text-2xl font-extrabold uppercase text-white mt-2">${p.name}</h3>
+                        <p class="font-mono text-xs text-zinc-400 mt-1">${p.subFamily}</p>
 
-                        <div class="mt-4 space-y-2 text-xs bg-obsidian-850 border border-zinc-800 rounded-2xl p-3.5">
-                            <p><strong class="text-white">Salida:</strong> <span class="text-zinc-300">${p.topNotes}</span></p>
-                            <p><strong class="text-white">Corazón:</strong> <span class="text-zinc-300">${p.heartNotes}</span></p>
-                            <p><strong class="text-white">Fondo:</strong> <span class="text-zinc-300">${p.baseNotes}</span></p>
+                        <div class="mt-4 space-y-2 text-xs bg-void border border-zinc-800 p-4 font-mono">
+                            <p><strong class="text-white">SALIDA:</strong> <span class="text-zinc-300">${p.topNotes}</span></p>
+                            <p><strong class="text-white">CORAZÓN:</strong> <span class="text-zinc-300">${p.heartNotes}</span></p>
+                            <p><strong class="text-white">FONDO:</strong> <span class="text-zinc-300">${p.baseNotes}</span></p>
                         </div>
                     </div>
 
                     <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between gap-4">
                         <div>
-                            ${p.oldPrice ? `<span class="text-xs text-zinc-500 line-through mr-2">${formatARS(p.oldPrice)}</span>` : ''}
-                            ${disc > 0 ? `<span class="text-[11px] text-emerald-400 font-black">-${disc}% OFF</span>` : ''}
-                            <p class="text-2xl font-black text-white">${formatARS(p.price)}</p>
+                            ${p.oldPrice ? `<span class="font-mono text-xs text-zinc-500 line-through mr-2">${formatARS(p.oldPrice)}</span>` : ''}
+                            ${disc > 0 ? `<span class="font-mono text-xs text-emerald-400 font-black">-${disc}% OFF</span>` : ''}
+                            <p class="font-display text-2xl font-extrabold text-white">${formatARS(p.price)}</p>
                         </div>
-                        <button onclick="buyNow(${p.id}); closeQuickView();" class="px-5 py-3.5 rounded-xl bg-white hover:bg-silver-300 text-obsidian-950 font-black text-xs uppercase tracking-wider flex items-center gap-2">
+                        <button onclick="buyNow(${p.id}); closeQuickView();" class="px-6 py-3.5 bg-white hover:bg-zinc-200 text-black font-black text-xs uppercase tracking-wider flex items-center gap-2">
+                            <span>COMPRAR YA</span>
                             <i class="fa-solid fa-bolt"></i>
-                            <span>COMPRAR AHORA</span>
                         </button>
                     </div>
                 </div>
@@ -1026,7 +1006,7 @@
             if (!p) return;
             addToCart(id);
             toggleCart(true);
-            showToast(`¡${p.name} listo para pedir!`);
+            showToast(`${p.name} EN TU BOLSA`);
         }
 
         function changeQty(id, delta) {
@@ -1054,9 +1034,8 @@
             const container = document.getElementById('cartItemsContainer');
             if (!cart.length) {
                 container.innerHTML = `
-                    <div class="text-center py-16 text-zinc-400 text-xs">
-                        <i class="fa-solid fa-bag-shopping text-3xl text-zinc-600 mb-3 block"></i>
-                        Tu carrito está vacío. Aprovechá la última unidad disponible antes que se agote.
+                    <div class="text-center py-16 text-zinc-500 font-mono text-xs uppercase">
+                        TU BOLSA ESTÁ VACÍA.<br>ELEGÍ TU PERFUME DEL DROP.
                     </div>
                 `;
                 document.getElementById('cartTotalAmount').textContent = formatARS(0);
@@ -1077,21 +1056,21 @@
                 const imgSrc = getCandidatePaths(p)[0] || '';
 
                 return `
-                    <div class="flex items-center gap-3 bg-obsidian-850 border border-zinc-800 rounded-2xl p-3">
-                        <div class="w-14 h-14 bg-white rounded-xl p-1.5 flex items-center justify-center shrink-0">
+                    <div class="flex items-center gap-3 bg-void border border-zinc-800 p-3">
+                        <div class="w-14 h-14 bg-white p-1.5 flex items-center justify-center shrink-0">
                             <img src="${imgSrc}" alt="${p.name}" class="max-h-full max-w-full object-contain">
                         </div>
                         <div class="flex-1 min-w-0">
-                            <h4 class="text-xs font-extrabold text-white truncate">${p.name}</h4>
-                            <p class="text-[11px] text-zinc-400">${formatARS(p.price)} c/u</p>
+                            <h4 class="text-xs font-black uppercase text-white truncate">${p.name}</h4>
+                            <p class="font-mono text-[11px] text-zinc-400">${formatARS(p.price)} C/U</p>
                             <div class="flex items-center gap-2 mt-2">
-                                <button onclick="changeQty(${p.id}, -1)" class="w-6 h-6 rounded-lg bg-obsidian-900 border border-zinc-700 text-xs text-zinc-200 hover:border-white">-</button>
-                                <span class="text-xs font-bold text-white px-1">${item.qty}</span>
-                                <button onclick="changeQty(${p.id}, 1)" class="w-6 h-6 rounded-lg bg-obsidian-900 border border-zinc-700 text-xs text-zinc-200 hover:border-white">+</button>
+                                <button onclick="changeQty(${p.id}, -1)" class="w-6 h-6 bg-surface border border-zinc-700 font-mono text-xs text-white hover:border-white">-</button>
+                                <span class="font-mono text-xs font-bold text-white px-1">${item.qty}</span>
+                                <button onclick="changeQty(${p.id}, 1)" class="w-6 h-6 bg-surface border border-zinc-700 font-mono text-xs text-white hover:border-white">+</button>
                             </div>
                         </div>
                         <div class="text-right">
-                            <span class="text-xs font-black text-white">${formatARS(lineTotal)}</span>
+                            <span class="font-mono text-xs font-black text-white">${formatARS(lineTotal)}</span>
                         </div>
                     </div>
                 `;
@@ -1119,7 +1098,7 @@
 
         function checkoutWhatsApp() {
             if (!cart.length) {
-                showToast('Agregá al menos un perfume antes de enviar');
+                showToast('AGREGÁ UN PERFUME PRIMERO');
                 return;
             }
             const name = document.getElementById('customerNameInput').value.trim();
@@ -1138,7 +1117,7 @@
             syncLeadEvent('checkout_whatsapp', { customerName: name, total: finalTotal });
 
             const msg = [
-                `¡Hola mrimportado23! Quiero aprovechar la promo BLACK FRIDAY con este pedido:`,
+                `¡Hola mrimportado23! Quiero hacer este pedido del DROP BLACK FRIDAY:`,
                 name ? `Nombre: ${name}` : null,
                 CUSTOMER_EMAIL ? `Email: ${CUSTOMER_EMAIL}` : null,
                 `Entrega: ${shipping}`,
@@ -1155,7 +1134,7 @@
 
         function openDirectWhatsApp() {
             const phone = WHATSAPP_NUMBER.replace(/\D/g, '');
-            const msg = encodeURIComponent('¡Hola mrimportado23! Quiero consultar por las promos de Black Friday.');
+            const msg = encodeURIComponent('¡Hola mrimportado23! Quiero consultar por el Drop Black Friday.');
             window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
         }
 
@@ -1183,7 +1162,7 @@
             EMAIL_WEBHOOK_URL = webhookVal || DEFAULT_WEBHOOK;
             localStorage.setItem('mrimportado23_email_webhook', EMAIL_WEBHOOK_URL);
             closeWhatsAppConfig();
-            showToast('Configuración guardada');
+            showToast('CONFIGURACIÓN GUARDADA');
         }
 
         function openPhotoEdit(id) {
@@ -1191,7 +1170,7 @@
             if (!p) return;
             editingProductId = id;
             pendingPhotoData = CUSTOM_PHOTOS[id] || '';
-            document.getElementById('photoEditSubtitle').textContent = `${p.name} (${p.file})`;
+            document.getElementById('photoEditSubtitle').textContent = `${p.name}`;
             document.getElementById('photoUrlInput').value = CUSTOM_PHOTOS[id] && CUSTOM_PHOTOS[id].startsWith('http') ? CUSTOM_PHOTOS[id] : '';
             document.getElementById('photoEditPreview').src = getCandidatePaths(p)[0] || '';
             const modal = document.getElementById('photoEditModal');
@@ -1231,7 +1210,7 @@
                 renderFeatured();
                 renderCatalog();
                 updateCartUI();
-                showToast('Foto actualizada');
+                showToast('FOTO ACTUALIZADA');
             }
             closePhotoEditModal();
         }
@@ -1243,7 +1222,7 @@
             renderFeatured();
             renderCatalog();
             updateCartUI();
-            showToast('Foto restaurada');
+            showToast('FOTO RESTAURADA');
             closePhotoEditModal();
         }
 

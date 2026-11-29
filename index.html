@@ -602,7 +602,7 @@
             { id: 36, featuredRank: 4, topPick: 4, file: "36 - Rasasi Hawas Kobra.png", dir: DIR_3, name: "Rasasi Hawas Kobra", brand: "Rasasi", price: 75900, oldPrice: 89900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Intenso", shortNotes: "Cítricos vibrantes, acordes frescos, especias y fondo ambarado", topNotes: "Cítricos frescos, Bergamota", heartNotes: "Acordes aromáticos y especiados suaves", baseNotes: "Ámbar, Almizcle, Maderas modernas" },
             { id: 17, featuredRank: 5, file: "17 - Hawas Malibu.png", dir: DIR_2, name: "Hawas Malibu", brand: "Rasasi", price: 94900, oldPrice: 106900, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Tropical", shortNotes: "Brisa marina, cítricos costeros, coco y maderas claras", topNotes: "Bergamota costera, Limón, Notas acuáticas", heartNotes: "Lavanda marina, Salvia, Toque tropical", baseNotes: "Ámbar gris, Almizcle blanco, Madera de cedro" },
             { id: 9, featuredRank: 6, file: "09 - Club De Nuit Intense Man 105Ml.png", dir: DIR_1, name: "Club De Nuit Intense Man 105Ml", brand: "Armaf", price: 82900, oldPrice: 94900, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Cítrico Amaderado", shortNotes: "Limón, piña, abedul ahumado, almizcle y ámbar gris", topNotes: "Limón, Piña, Bergamota, Grosellas negras", heartNotes: "Abedul ahumado, Jazmín, Rosa", baseNotes: "Almizcle, Ámbar gris, Pachulí, Vainilla" },
-            { id: 33, featuredRank: 7, file: "33 - 9PM EDT 100ML.png", dir: DIR_3, name: "9PM EDT 100ML", brand: "Afnan", price: 66900, oldPrice: 78900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Dulce Vainilla", shortNotes: "Manzana, canela, lavanda silvestre, vainilla y ámbar", topNotes: "Manzana, Canela, Lavanda silvestre, Bergamota", heartNotes: "Flor de azahar del naranjo, Lirio de los valles", baseNotes: "Vainilla, Haba tonka, Ámbar, Pachulí" },
+            { id: 33, featuredRank: 7, soldOut: true, file: "33 - 9PM EDT 100ML.png", dir: DIR_3, name: "9PM EDT 100ML", brand: "Afnan", price: 66900, oldPrice: 78900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Dulce Vainilla", shortNotes: "Manzana, canela, lavanda silvestre, vainilla y ámbar", topNotes: "Manzana, Canela, Lavanda silvestre, Bergamota", heartNotes: "Flor de azahar del naranjo, Lirio de los valles", baseNotes: "Vainilla, Haba tonka, Ámbar, Pachulí" },
             { id: 38, featuredRank: 8, file: "38 - Rayhaan Elixir.png", dir: DIR_3, name: "Rayhaan Elixir", brand: "Rayhaan", price: 68900, oldPrice: 82900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Ámbar Vainilla", shortNotes: "Menta, lavanda, miel, vainilla y haba tonka", topNotes: "Menta, Lavanda, Bergamota", heartNotes: "Miel, Canela, Benjuí", baseNotes: "Vainilla, Haba tonka, Ámbar" },
             { id: 27, featuredRank: 9, file: "27 - His Confession.png", dir: DIR_3, name: "His Confession", brand: "Lattafa", price: 85900, oldPrice: 95900, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Amaderado Vainilla", shortNotes: "Canela, lavanda, iris, benjuí, vainilla e incienso", topNotes: "Canela, Lavanda, Mandarina", heartNotes: "Iris, Benjuí, Ciprés, Mahonial", baseNotes: "Vainilla, Haba tonka, Ámbar, Cedro, Incienso" },
             { id: 16, featuredRank: 10, file: "16 - Vulcan Feu.png", dir: DIR_2, name: "Vulcan Feu", brand: "French Avenue", price: 111900, oldPrice: 129900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Frutal Especiado", shortNotes: "Mango, jengibre, limón, cedro y oud ahumado", topNotes: "Mango tropical, Jengibre, Limón, Ruibarbo", heartNotes: "Pimienta rosa, Jazmín, Violeta", baseNotes: "Haba tonka, Cedro, Ámbar gris, Musgo" },
@@ -728,6 +728,7 @@
             const candidates = getCandidatePaths(perfume);
             const firstSrc = candidates[0] || '';
             const encodedCandidates = JSON.stringify(candidates).replace(/"/g, '&quot;');
+            const soldOutImgClass = perfume.soldOut ? 'opacity-45 grayscale' : 'group-hover:scale-105';
             return `
                 <div class="relative ${sizeClass} bg-white p-4 flex items-center justify-center overflow-hidden">
                     <img
@@ -736,7 +737,7 @@
                         data-idx="0"
                         alt="${perfume.name}"
                         onerror="handleImgError(this)"
-                        class="product-studio-img transition-transform duration-300 group-hover:scale-105"
+                        class="product-studio-img transition-transform duration-300 ${soldOutImgClass}"
                     >
                     <div class="hidden flex-col items-center justify-center text-zinc-500 text-center px-2">
                         <i class="fa-solid fa-bottle-droplet text-2xl mb-1.5 text-zinc-400"></i>
@@ -834,26 +835,39 @@
         function renderCard(p) {
             const disc = calcDiscount(p.price, p.oldPrice);
             const savedMoney = p.oldPrice && p.oldPrice > p.price ? p.oldPrice - p.price : 0;
+            const isSoldOut = Boolean(p.soldOut);
+
             return `
-                <article class="group bg-surface border border-zinc-800 hover:border-white flex flex-col justify-between transition-all">
+                <article class="group bg-surface border ${isSoldOut ? 'border-zinc-900 opacity-85' : 'border-zinc-800 hover:border-white'} flex flex-col justify-between transition-all">
                     <div>
                         <div class="relative">
                             ${renderPhotoBox(p, 'h-52')}
-                            ${disc > 0 ? `
+                            ${isSoldOut ? `
+                                <div class="absolute top-2.5 left-2.5 flex items-center gap-1">
+                                    <span class="bg-zinc-900 text-zinc-300 border border-zinc-700 font-mono text-[10px] font-black px-2 py-0.5 uppercase">AGOTADO</span>
+                                </div>
+                            ` : (disc > 0 ? `
                                 <div class="absolute top-2.5 left-2.5 flex items-center gap-1">
                                     <span class="bg-black text-white font-mono text-[10px] font-black px-2 py-0.5">-${disc}%</span>
                                 </div>
-                            ` : ''}
+                            ` : '')}
                             <button onclick="openPhotoEdit(${p.id})" title="Editar foto" class="absolute top-2.5 right-2.5 w-7 h-7 bg-black/80 hover:bg-black text-white border border-zinc-700 flex items-center justify-center text-[11px] transition-all">
                                 <i class="fa-solid fa-camera"></i>
                             </button>
-                            <div class="bg-red-600 text-white font-mono text-[10px] font-black uppercase tracking-wider px-3 py-1 flex items-center justify-between">
-                                <span class="flex items-center gap-1.5">
-                                    <span class="w-1.5 h-1.5 bg-white animate-ping"></span>
-                                    <span>ÚLTIMA UNIDAD</span>
-                                </span>
-                                <span>1/1</span>
-                            </div>
+                            ${isSoldOut ? `
+                                <div class="bg-zinc-800 text-zinc-300 font-mono text-[10px] font-black uppercase tracking-wider px-3 py-1 flex items-center justify-between">
+                                    <span>SIN STOCK</span>
+                                    <span>0/1</span>
+                                </div>
+                            ` : `
+                                <div class="bg-red-600 text-white font-mono text-[10px] font-black uppercase tracking-wider px-3 py-1 flex items-center justify-between">
+                                    <span class="flex items-center gap-1.5">
+                                        <span class="w-1.5 h-1.5 bg-white animate-ping"></span>
+                                        <span>ÚLTIMA UNIDAD</span>
+                                    </span>
+                                    <span>1/1</span>
+                                </div>
+                            `}
                         </div>
 
                         <div class="p-4 pb-2">
@@ -862,7 +876,7 @@
                                 <span>${p.gender} // ${p.subFamily}</span>
                             </div>
 
-                            <h3 onclick="openQuickView(${p.id})" class="mt-1.5 text-base font-black uppercase tracking-tight text-white group-hover:underline cursor-pointer line-clamp-1">
+                            <h3 onclick="openQuickView(${p.id})" class="mt-1.5 text-base font-black uppercase tracking-tight ${isSoldOut ? 'text-zinc-400' : 'text-white'} group-hover:underline cursor-pointer line-clamp-1">
                                 ${p.name}
                             </h3>
                             <p class="mt-1 text-xs text-zinc-400 line-clamp-2">${p.shortNotes}</p>
@@ -873,18 +887,26 @@
                         <div class="flex items-end justify-between gap-2 mb-3">
                             <div>
                                 ${p.oldPrice ? `<span class="block font-mono text-xs text-zinc-500 line-through">${formatARS(p.oldPrice)}</span>` : ''}
-                                <span class="font-display text-xl font-extrabold text-white leading-none">${formatARS(p.price)}</span>
-                                ${savedMoney > 0 ? `<span class="block font-mono text-[10px] text-emerald-400 font-bold mt-1">AHORRÁS ${formatARS(savedMoney)}</span>` : ''}
+                                <span class="font-display text-xl font-extrabold ${isSoldOut ? 'text-zinc-500 line-through' : 'text-white'} leading-none">${formatARS(p.price)}</span>
+                                ${!isSoldOut && savedMoney > 0 ? `<span class="block font-mono text-[10px] text-emerald-400 font-bold mt-1">AHORRÁS ${formatARS(savedMoney)}</span>` : ''}
+                                ${isSoldOut ? `<span class="block font-mono text-[10px] text-red-400 font-bold mt-1">AGOTADO EN ESTE DROP</span>` : ''}
                             </div>
                             <button onclick="openQuickView(${p.id})" class="font-mono text-[10px] uppercase text-zinc-400 hover:text-white underline">
                                 NOTAS +
                             </button>
                         </div>
 
-                        <button onclick="buyNow(${p.id})" class="w-full py-3 px-4 bg-white hover:bg-zinc-200 text-black font-black text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
-                            <span>COMPRAR YA</span>
-                            <i class="fa-solid fa-bolt text-[11px]"></i>
-                        </button>
+                        ${isSoldOut ? `
+                            <button disabled class="w-full py-3 px-4 bg-zinc-900 border border-zinc-800 text-zinc-500 font-black text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-2 cursor-not-allowed">
+                                <span>AGOTADO</span>
+                                <i class="fa-solid fa-ban text-[11px]"></i>
+                            </button>
+                        ` : `
+                            <button onclick="buyNow(${p.id})" class="w-full py-3 px-4 bg-white hover:bg-zinc-200 text-black font-black text-xs uppercase tracking-[0.15em] flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                                <span>COMPRAR YA</span>
+                                <i class="fa-solid fa-bolt text-[11px]"></i>
+                            </button>
+                        `}
                     </div>
                 </article>
             `;
@@ -943,6 +965,8 @@
             const p = PRODUCTS.find(x => x.id === id);
             if (!p) return;
             const disc = calcDiscount(p.price, p.oldPrice);
+            const isSoldOut = Boolean(p.soldOut);
+
             document.getElementById('quickViewContent').innerHTML = `
                 <div class="md:col-span-5 bg-void p-5 flex flex-col justify-center border-b md:border-b-0 md:border-r border-zinc-800">
                     ${renderPhotoBox(p, 'h-60')}
@@ -951,7 +975,10 @@
                     <div>
                         <div class="flex items-center justify-between gap-2 font-mono text-xs">
                             <span class="text-white font-bold uppercase">${p.brand} // ${p.gender}</span>
-                            <span class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5">ÚLTIMA UNIDAD</span>
+                            ${isSoldOut
+                                ? `<span class="bg-zinc-800 text-zinc-300 text-[10px] font-black px-2 py-0.5">AGOTADO</span>`
+                                : `<span class="bg-red-600 text-white text-[10px] font-black px-2 py-0.5">ÚLTIMA UNIDAD</span>`
+                            }
                         </div>
                         <h3 class="font-display text-2xl font-extrabold uppercase text-white mt-2">${p.name}</h3>
                         <p class="font-mono text-xs text-zinc-400 mt-1">${p.subFamily}</p>
@@ -966,13 +993,20 @@
                     <div class="mt-5 pt-4 border-t border-zinc-800 flex items-center justify-between gap-4">
                         <div>
                             ${p.oldPrice ? `<span class="font-mono text-xs text-zinc-500 line-through mr-2">${formatARS(p.oldPrice)}</span>` : ''}
-                            ${disc > 0 ? `<span class="font-mono text-xs text-emerald-400 font-black">-${disc}% OFF</span>` : ''}
-                            <p class="font-display text-2xl font-extrabold text-white">${formatARS(p.price)}</p>
+                            ${!isSoldOut && disc > 0 ? `<span class="font-mono text-xs text-emerald-400 font-black">-${disc}% OFF</span>` : ''}
+                            <p class="font-display text-2xl font-extrabold ${isSoldOut ? 'text-zinc-500 line-through' : 'text-white'}">${formatARS(p.price)}</p>
                         </div>
-                        <button onclick="buyNow(${p.id}); closeQuickView();" class="px-6 py-3.5 bg-white hover:bg-zinc-200 text-black font-black text-xs uppercase tracking-wider flex items-center gap-2">
-                            <span>COMPRAR YA</span>
-                            <i class="fa-solid fa-bolt"></i>
-                        </button>
+                        ${isSoldOut ? `
+                            <button disabled class="px-6 py-3.5 bg-zinc-900 border border-zinc-800 text-zinc-500 font-black text-xs uppercase tracking-wider flex items-center gap-2 cursor-not-allowed">
+                                <span>AGOTADO</span>
+                                <i class="fa-solid fa-ban"></i>
+                            </button>
+                        ` : `
+                            <button onclick="buyNow(${p.id}); closeQuickView();" class="px-6 py-3.5 bg-white hover:bg-zinc-200 text-black font-black text-xs uppercase tracking-wider flex items-center gap-2">
+                                <span>COMPRAR YA</span>
+                                <i class="fa-solid fa-bolt"></i>
+                            </button>
+                        `}
                     </div>
                 </div>
             `;
@@ -994,7 +1028,7 @@
 
         function addToCart(id) {
             const p = PRODUCTS.find(x => x.id === id);
-            if (!p) return;
+            if (!p || p.soldOut) return;
             const existing = cart.find(item => item.id === id);
             if (existing) existing.qty += 1;
             else cart.push({ id: p.id, qty: 1 });
@@ -1005,6 +1039,10 @@
         function buyNow(id) {
             const p = PRODUCTS.find(x => x.id === id);
             if (!p) return;
+            if (p.soldOut) {
+                showToast('ESTE PERFUME YA SE AGOTÓ');
+                return;
+            }
             addToCart(id);
             toggleCart(true);
             showToast(`${p.name} EN TU BOLSA`);
@@ -1019,7 +1057,12 @@
         }
 
         function updateCartUI() {
-            cart = cart.filter(item => PRODUCTS.some(p => p.id === item.id));
+            cart = cart.filter(item => {
+                const p = PRODUCTS.find(prod => prod.id === item.id);
+                return p && !p.soldOut;
+            });
+            localStorage.setItem('mrimportado23_cart', JSON.stringify(cart));
+
             const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
             document.getElementById('cartBadgeCount').textContent = totalQty;
 

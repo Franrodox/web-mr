@@ -274,8 +274,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="filterContainer">
-                    <button onclick="setFilter('all')" data-filter="all" class="filter-btn active shrink-0 px-4 py-2 text-xs font-black uppercase tracking-wider transition-all bg-white text-black">
-                        TODOS [30]
+                    <button onclick="setFilter('all')" data-filter="all" id="allFilterBtn" class="filter-btn active shrink-0 px-4 py-2 text-xs font-black uppercase tracking-wider transition-all bg-white text-black">
+                        TODOS [34]
                     </button>
                     <button onclick="setFilter('Masculino')" data-filter="Masculino" class="filter-btn shrink-0 px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all bg-surface text-zinc-300 border border-zinc-800 hover:border-white">
                         MASCULINO
@@ -346,7 +346,7 @@
                         <span class="font-display text-xl font-extrabold uppercase chrome-text">MRIMPORTADO23</span>
                     </div>
                     <p class="text-zinc-400 text-xs mt-3 leading-relaxed max-w-sm">
-                        Perfumería árabe e importada en Argentina desde 2023. Lattafa, Armaf, Rasasi, Afnan, Zimaya, Moschino, Dumont y Rayhaan 100% originales.
+                        Perfumería árabe e importada en Argentina desde 2023. Lattafa, Armaf, Rasasi, Afnan, Zimaya, Moschino, Dumont, Riffs y Rayhaan 100% originales.
                     </p>
                 </div>
 
@@ -500,20 +500,30 @@
         </div>
     </div>
 
-    <!-- Photo Customization Modal -->
+    <!-- Photo Customization Modal (Supports Photo 1 & Photo 2) -->
     <div id="photoEditModal" onclick="closePhotoEditModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
         <div class="bg-surface border border-zinc-700 max-w-md w-full p-6 shadow-2xl" onclick="event.stopPropagation()">
-            <div class="flex items-center justify-between mb-3">
-                <h3 class="font-display text-base font-extrabold text-white uppercase">EDITAR FOTO</h3>
+            <div class="flex items-center justify-between mb-2">
+                <h3 class="font-display text-base font-extrabold text-white uppercase">GALERÍA DE FOTOS</h3>
                 <button onclick="closePhotoEditModal()" class="text-zinc-400 hover:text-white">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <p id="photoEditSubtitle" class="font-mono text-xs text-zinc-400 mb-4"></p>
+            <p id="photoEditSubtitle" class="font-mono text-xs text-zinc-400 mb-3"></p>
+
+            <div class="grid grid-cols-2 gap-2 mb-4">
+                <button type="button" id="slotBtn0" onclick="selectPhotoSlot(0)" class="py-2 font-mono text-xs font-black uppercase bg-white text-black">
+                    FOTO 1 (PRINCIPAL)
+                </button>
+                <button type="button" id="slotBtn1" onclick="selectPhotoSlot(1)" class="py-2 font-mono text-xs font-bold uppercase bg-void text-zinc-400 border border-zinc-800">
+                    FOTO 2 (EXTRA)
+                </button>
+            </div>
 
             <div class="space-y-4">
-                <div class="bg-white p-3 h-40 flex items-center justify-center">
+                <div class="bg-white p-3 h-40 flex items-center justify-center relative">
                     <img id="photoEditPreview" src="" alt="Vista previa" class="max-h-full max-w-full object-contain">
+                    <span id="photoEditEmptyBadge" class="hidden font-mono text-xs text-zinc-500 uppercase">SIN FOTO ASIGNADA</span>
                 </div>
 
                 <div>
@@ -530,7 +540,7 @@
             </div>
 
             <div class="flex items-center justify-between gap-2.5 mt-6 pt-4 border-t border-zinc-800">
-                <button onclick="resetCustomPhoto()" class="px-3.5 py-2 bg-void text-zinc-400 hover:text-red-400 font-mono text-xs uppercase">RESTAURAR</button>
+                <button onclick="resetCustomPhoto()" class="px-3.5 py-2 bg-void text-zinc-400 hover:text-red-400 font-mono text-xs uppercase">QUITAR / RESTAURAR</button>
                 <div class="flex gap-2">
                     <button onclick="closePhotoEditModal()" class="px-4 py-2 bg-void border border-zinc-800 text-zinc-300 font-mono text-xs uppercase">CANCELAR</button>
                     <button onclick="saveCustomPhoto()" class="px-5 py-2 bg-white text-black font-black text-xs uppercase">GUARDAR</button>
@@ -552,7 +562,6 @@
         const DEFAULT_WEBHOOK = 'https://script.google.com/macros/s/AKfycbyTHzmAWzd5rL4uwaJzTLpNzbC59jVoJCsXa7ZXtiKz0nlLg7DVPKxeJvYa061EucQ/exec';
         const FIRST_PURCHASE_DISCOUNT = 6900;
 
-        // Fuerza a limpiar webhooks anteriores guardados en localStorage para usar siempre el nuevo
         const savedWebhook = localStorage.getItem('mrimportado23_email_webhook');
         if (savedWebhook && savedWebhook !== DEFAULT_WEBHOOK) {
             localStorage.removeItem('mrimportado23_email_webhook');
@@ -563,9 +572,12 @@
         let CUSTOM_PHOTOS = JSON.parse(localStorage.getItem('mrimportado23_custom_photos')) || {};
         let WELCOME_PROMO_ACTIVE = localStorage.getItem('mrimportado23_welcome_promo') === 'true';
         let CUSTOMER_EMAIL = localStorage.getItem('mrimportado23_customer_email') || '';
+
         let editingProductId = null;
-        let pendingPhotoData = '';
+        let editingSlot = 0;
+        let pendingSlots = ['', ''];
         let tabBlinkInterval = null;
+        const activeSlideIndex = {};
 
         function initBlackFridayTimer() {
             const KEY = 'mrimportado23_bf_end_24h';
@@ -600,33 +612,40 @@
             { id: 5, featuredRank: 2, file: "05 - Al Qiam Gold 100Ml.png", dir: DIR_1, name: "Al Qiam Gold 100Ml", brand: "Lattafa", price: 66900, oldPrice: 79900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Amaderado Oud", shortNotes: "Azafrán, frambuesa, cuero, oud y ámbar", topNotes: "Azafrán, Frambuesa", heartNotes: "Cuero, Pachulí", baseNotes: "Madera de Oud, Ámbar, Benjuí" },
             { id: 13, featuredRank: 3, file: "13 - Hawas Ice.png", dir: DIR_1, name: "Hawas Ice", brand: "Rasasi", price: 81200, oldPrice: 99800, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Acuático", shortNotes: "Manzana helada, limón, ciruela, menta y ámbar", topNotes: "Manzana, Limón italiano, Bergamota, Anís estrellado", heartNotes: "Ciruela, Flor de azahar, Cardamomo", baseNotes: "Almizcle, Ámbar, Musgo, Madera flotante" },
             { id: 36, featuredRank: 4, topPick: 4, file: "36 - Rasasi Hawas Kobra.png", dir: DIR_3, name: "Rasasi Hawas Kobra", brand: "Rasasi", price: 75900, oldPrice: 89900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Intenso", shortNotes: "Cítricos vibrantes, acordes frescos, especias y fondo ambarado", topNotes: "Cítricos frescos, Bergamota", heartNotes: "Acordes aromáticos y especiados suaves", baseNotes: "Ámbar, Almizcle, Maderas modernas" },
-            { id: 17, featuredRank: 5, file: "17 - Hawas Malibu.png", dir: DIR_2, name: "Hawas Malibu", brand: "Rasasi", price: 94900, oldPrice: 106900, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Tropical", shortNotes: "Brisa marina, cítricos costeros, coco y maderas claras", topNotes: "Bergamota costera, Limón, Notas acuáticas", heartNotes: "Lavanda marina, Salvia, Toque tropical", baseNotes: "Ámbar gris, Almizcle blanco, Madera de cedro" },
-            { id: 9, featuredRank: 6, file: "09 - Club De Nuit Intense Man 105Ml.png", dir: DIR_1, name: "Club De Nuit Intense Man 105Ml", brand: "Armaf", price: 82900, oldPrice: 94900, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Cítrico Amaderado", shortNotes: "Limón, piña, abedul ahumado, almizcle y ámbar gris", topNotes: "Limón, Piña, Bergamota, Grosellas negras", heartNotes: "Abedul ahumado, Jazmín, Rosa", baseNotes: "Almizcle, Ámbar gris, Pachulí, Vainilla" },
-            { id: 33, featuredRank: 7, soldOut: true, file: "33 - 9PM EDT 100ML.png", dir: DIR_3, name: "9PM EDT 100ML", brand: "Afnan", price: 66900, oldPrice: 78900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Dulce Vainilla", shortNotes: "Manzana, canela, lavanda silvestre, vainilla y ámbar", topNotes: "Manzana, Canela, Lavanda silvestre, Bergamota", heartNotes: "Flor de azahar del naranjo, Lirio de los valles", baseNotes: "Vainilla, Haba tonka, Ámbar, Pachulí" },
-            { id: 38, featuredRank: 8, file: "38 - Rayhaan Elixir.png", dir: DIR_3, name: "Rayhaan Elixir", brand: "Rayhaan", price: 68900, oldPrice: 82900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Ámbar Vainilla", shortNotes: "Menta, lavanda, miel, vainilla y haba tonka", topNotes: "Menta, Lavanda, Bergamota", heartNotes: "Miel, Canela, Benjuí", baseNotes: "Vainilla, Haba tonka, Ámbar" },
-            { id: 27, featuredRank: 9, file: "27 - His Confession.png", dir: DIR_3, name: "His Confession", brand: "Lattafa", price: 85900, oldPrice: 95900, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Amaderado Vainilla", shortNotes: "Canela, lavanda, iris, benjuí, vainilla e incienso", topNotes: "Canela, Lavanda, Mandarina", heartNotes: "Iris, Benjuí, Ciprés, Mahonial", baseNotes: "Vainilla, Haba tonka, Ámbar, Cedro, Incienso" },
-            { id: 16, featuredRank: 10, file: "16 - Vulcan Feu.png", dir: DIR_2, name: "Vulcan Feu", brand: "French Avenue", price: 111900, oldPrice: 129900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Frutal Especiado", shortNotes: "Mango, jengibre, limón, cedro y oud ahumado", topNotes: "Mango tropical, Jengibre, Limón, Ruibarbo", heartNotes: "Pimienta rosa, Jazmín, Violeta", baseNotes: "Haba tonka, Cedro, Ámbar gris, Musgo" },
-            { id: 20, featuredRank: 11, file: "20 - Yara Rosa.png", dir: DIR_2, name: "Yara Rosa", brand: "Lattafa", price: 68900, oldPrice: 80900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Dulce Tropical", shortNotes: "Orquídea, heliotropo, frutas tropicales y vainilla", topNotes: "Orquídea, Heliotropo, Mandarina", heartNotes: "Acorde gourmand, Frutas tropicales", baseNotes: "Vainilla, Almizcle, Sándalo" },
-            { id: 3, featuredRank: 12, file: "03 - Fakhar Rose de Lattafa.png", dir: DIR_1, name: "Fakhar Rose de Lattafa", brand: "Lattafa", price: 78900, oldPrice: 102999, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Floral Dulce", shortNotes: "Nardos, jazmín, azucena, granada y vainilla", topNotes: "Frutas, Azucena, Granada, Aldehídos", heartNotes: "Nardos, Jazmín, Gardenia, Madreselva", baseNotes: "Vainilla, Almizcle blanco, Ambroxan, Sándalo" },
-            { id: 8, featuredRank: 13, file: "08 - Odyssey Homme White.png", dir: DIR_1, name: "Odyssey Homme White", brand: "Armaf", price: 80900, oldPrice: 89900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Especiado", shortNotes: "Yuzu, pimienta rosa, hojas de violeta y ámbar", topNotes: "Yuzu, Pomelo, Pimienta rosa", heartNotes: "Notas marinas, Hojas de violeta", baseNotes: "Ámbar, Madera de gaiac, Ámbar gris" },
-            { id: 10, featuredRank: 14, file: "10 - 9AM Dive.png", dir: DIR_1, name: "9AM Dive", brand: "Afnan", price: 80900, oldPrice: 91900, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Acuático", shortNotes: "Menta, limón, manzana, incienso y sándalo", topNotes: "Limón, Menta, Grosellas negras, Pimienta rosa", heartNotes: "Manzana, Incienso, Cedro", baseNotes: "Jengibre, Sándalo, Pachulí, Jazmín" },
-            { id: 37, featuredRank: 15, topPick: 1, file: "37 - Dumont Nitro Red.png", dir: DIR_3, name: "Dumont Nitro Red", brand: "Dumont", price: 79900, oldPrice: 92900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Frutal", shortNotes: "Sandía fresca, cítricos, lavanda, ámbar y maderas", topNotes: "Sandía, Bergamota, Limón", heartNotes: "Lavanda, Cardamomo, Acorde marino", baseNotes: "Ámbar, Cedro, Almizcle" },
-            { id: 39, featuredRank: 16, topPick: 2, file: "39 - Odyssey Mandarin Sky.png", dir: DIR_3, name: "Odyssey Mandarin Sky", brand: "Armaf", price: 68900, oldPrice: 81900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Cítrico Caramelo", shortNotes: "Mandarina jugosa, naranja, caramelo, haba tonka y ambroxan", topNotes: "Mandarina, Naranja, Azafrán, Salvia", heartNotes: "Caramelo, Haba tonka, Tagete", baseNotes: "Ambroxan, Vetiver, Cedro" },
-            { id: 34, featuredRank: 17, topPick: 3, file: "34 - The Kingdom 100ML.png", dir: DIR_3, name: "The Kingdom 100ML", brand: "Lattafa", price: 73900, oldPrice: 86900, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Aromático Vainilla", shortNotes: "Menta, lavanda, salvia, tabaco rubio y vainilla cálida", topNotes: "Menta fresca, Lavanda, Salvia", heartNotes: "Tabaco, Flor de azahar, Vainilla", baseNotes: "Haba tonka, Benjuí, Ámbar" },
-            { id: 1, featuredRank: 18, file: "01 - Tiramisu Caramel Zimaya.png", dir: DIR_1, name: "Tiramisu Caramel Zimaya", brand: "Zimaya", price: 80900, oldPrice: 92999, gender: "Unisex", family: "Dulce/Gourmand", subFamily: "Gourmand Dulce", shortNotes: "Caramelo tostado, miel, vainilla y café cremoso", topNotes: "Caramelo, Miel dorada", heartNotes: "Vainilla de Madagascar, Notas lácteas, Cumarina", baseNotes: "Almizcle blanco, Ámbar cálido" },
-            { id: 2, featuredRank: 19, file: "02 - Fakhar Platin.png", dir: DIR_1, name: "Fakhar Platin", brand: "Lattafa", price: 63900, oldPrice: 78999, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Aromático", shortNotes: "Bergamota, jengibre, lavanda metálica y cedro", topNotes: "Bergamota, Jengibre fresco, Manzana verde", heartNotes: "Lavanda, Salvia, Geranio", baseNotes: "Haba tonka, Madera de cedro, Vetiver" },
-            { id: 22, featuredRank: 20, file: "22 - Victoria EDP 100ML.png", dir: DIR_2, name: "Victoria EDP 100ML", brand: "Lattafa", price: 82900, oldPrice: 92900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Floral Gourmand", shortNotes: "Tarta de limón merengada, neroli y vainilla cremosa", topNotes: "Merengue de limón, Cítricos brillantes", heartNotes: "Neroli, Flores blancas", baseNotes: "Vainilla, Almizcle suave" },
-            { id: 14, featuredRank: 21, file: "14 - Yara Moi.png", dir: DIR_2, name: "Yara Moi", brand: "Lattafa", price: 70900, oldPrice: 82900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Dulce Cremoso", shortNotes: "Durazno, jazmín, caramelo, ámbar y sándalo", topNotes: "Jazmín, Durazno (Melocotón)", heartNotes: "Caramelo, Ámbar", baseNotes: "Pachulí, Sándalo" },
-            { id: 32, featuredRank: 22, file: "32 - Sabah Al Ward EDP 100 ML.png", dir: DIR_3, name: "Sabah Al Ward EDP 100 ML", brand: "Al Wataniah", price: 59900, oldPrice: 66900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Floral Dulce", shortNotes: "Mandarina, cacao, flor de azahar, jazmín y vainilla", topNotes: "Pimienta rosa, Mandarina", heartNotes: "Vaina de cacao, Flor de azahar del naranjo, Jazmín sambac", baseNotes: "Vainilla, Haba tonka, Pachulí" },
-            { id: 18, featuredRank: 23, file: "18 - Maahir Legacy.png", dir: DIR_2, name: "Maahir Legacy", brand: "Lattafa", price: 66900, oldPrice: 78900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Cítrico", shortNotes: "Lima, menta, pomelo, lavanda y ambroxan", topNotes: "Lima, Menta, Pomelo, Lavanda, Piña", heartNotes: "Bayas de enebro, Romero, Geranio, Pimienta negra", baseNotes: "Ambroxan, Musgo de roble, Vetiver, Haba tonka" },
-            { id: 15, featuredRank: 24, file: "15 - Badee al Oud Sublime Lattafa.png", dir: DIR_2, name: "Badee al Oud Sublime Lattafa", brand: "Lattafa", price: 70900, oldPrice: 81900, gender: "Unisex", family: "Dulce/Gourmand", subFamily: "Frutal Dulce", shortNotes: "Manzana roja, lichi, rosa, ciruela y vainilla", topNotes: "Manzana, Lichi, Rosa", heartNotes: "Ciruela, Jazmín", baseNotes: "Musgo, Vainilla, Pachulí" },
-            { id: 19, featuredRank: 25, file: "19 - Odyssey Aqua.png", dir: DIR_2, name: "Odyssey Aqua", brand: "Armaf", price: 75990, oldPrice: 81900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Acuático", shortNotes: "Naranja, toronja, menta, lavanda y ambroxan", topNotes: "Naranja, Toronja (Pomelo), Artemisia", heartNotes: "Menta, Lavanda", baseNotes: "Ambroxan, Ciprés, Pachulí" },
-            { id: 7, featuredRank: 26, file: "07 - Odyssey Mega 100Ml.png", dir: DIR_1, name: "Odyssey Mega 100Ml", brand: "Armaf", price: 59900, oldPrice: 66900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Cítrico", shortNotes: "Naranja, jengibre, salvia, enebro y haba tonka", topNotes: "Naranja, Bergamota, Jengibre, Limón", heartNotes: "Salvia, Enebro, Geranio, Piña", baseNotes: "Haba tonka, Cedro, Vetiver, Almizcle" },
-            { id: 11, featuredRank: 27, file: "11 - Blue Sapphire.png", dir: DIR_1, name: "Blue Sapphire", brand: "Lattafa", price: 66900, oldPrice: 78900, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Aromático", shortNotes: "Menta, limón, notas marinas, geranio y cedro", topNotes: "Limón, Menta, Manzana", heartNotes: "Notas marinas, Geranio, Salvia", baseNotes: "Cedro, Pachulí" },
-            { id: 24, featuredRank: 28, file: "24 - Musamam.png", dir: DIR_2, name: "Musamam", brand: "Lattafa", price: 78900, oldPrice: 88900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Amaderado Especiado", shortNotes: "Azafrán, mandarina, incienso, madera de akigala y cuero", topNotes: "Mandarina italiana, Lavanda, Azafrán", heartNotes: "Madera de ámbar, Cedro de Virginia, Geranio", baseNotes: "Madera de Akigala, Incienso, Ládano" },
-            { id: 25, featuredRank: 29, file: "25 - La Collection D'antiquités 1910 Lattafa.png", dir: DIR_2, name: "La Collection D'antiquités 1910 Lattafa", brand: "Lattafa", price: 94900, oldPrice: 105900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Frutal Amaderado", shortNotes: "Manzana, rosa, davana, haba tonka y pachulí vintage", topNotes: "Manzana, Rosa, Davana", heartNotes: "Osmanto, Cedro", baseNotes: "Haba tonka, Vainilla, Pachulí" },
-            { id: 21, featuredRank: 30, file: "21 - Panther Edp Maison Alhambra.png", dir: DIR_2, name: "Panther Edp Maison Alhambra", brand: "Maison Alhambra", price: 53999, oldPrice: 68999, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Amaderado Aromático", shortNotes: "Lavanda, cítricos, humo terroso, pachulí y vainilla", topNotes: "Lavanda, Cáscara de limón, Limón de Amalfi", heartNotes: "Lavanda, Humo, Notas terrosas, Manzana", baseNotes: "Vainilla, Lavanda, Vetiver" }
+            { id: 42, featuredRank: 5, file: "42 - 9PM Night Out Extrait.png", dir: DIR_3, name: "9PM Night Out Extrait", brand: "Afnan", price: 98900, oldPrice: 114900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Extrait Nocturno", shortNotes: "Frutas oscuras, especias cálidas, vainilla intensa y maderas ambaradas", topNotes: "Bergamota, Manzana caramelizada, Cardamomo", heartNotes: "Lavanda, Canela, Flor de azahar", baseNotes: "Vainilla oscura, Haba tonka, Ámbar, Pachulí" },
+            { id: 40, featuredRank: 6, file: "40 - Art of Universe.png", dir: DIR_3, name: "Art of Universe", brand: "Lattafa", price: 87890, oldPrice: 102900, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Cítrico Ambarado", shortNotes: "Mandarina, bergamota, menta fresca, pera, cedro y almizcle", topNotes: "Mandarina, Bergamota, Jengibre, Menta", heartNotes: "Pera, Flor de azahar", baseNotes: "Almizcle, Ámbar, Madera de cedro" },
+            { id: 43, featuredRank: 7, file: "43 - Riffs Momento Extrait.png", extraFiles: ["43 - Riffs Momento Extrait 2.png"], dir: DIR_3, name: "Riffs Momento Extrait", brand: "Riffs", price: 85000, oldPrice: 98900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Extrait Ámbar", shortNotes: "Azafrán, notas dulces, maderas nobles, ámbar gris y almizcle", topNotes: "Azafrán, Bergamota, Especias suaves", heartNotes: "Ámbar, Cedro, Acorde floral cálido", baseNotes: "Ámbar gris, Almizcle, Resinas dulces" },
+            { id: 41, featuredRank: 8, file: "41 - Opulent Dubai.png", dir: DIR_3, name: "Opulent Dubai", brand: "Lattafa", price: 65900, oldPrice: 78900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Oriental Amaderado", shortNotes: "Cítricos dorados, especias árabes, ámbar cálido y oud suave", topNotes: "Bergamota, Limón, Pimienta rosa", heartNotes: "Jazmín, Rosa oriental, Notas especiadas", baseNotes: "Ámbar, Madera de oud, Almizcle, Vainilla" },
+            { id: 17, featuredRank: 9, file: "17 - Hawas Malibu.png", dir: DIR_2, name: "Hawas Malibu", brand: "Rasasi", price: 94900, oldPrice: 106900, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Tropical", shortNotes: "Brisa marina, cítricos costeros, coco y maderas claras", topNotes: "Bergamota costera, Limón, Notas acuáticas", heartNotes: "Lavanda marina, Salvia, Toque tropical", baseNotes: "Ámbar gris, Almizcle blanco, Madera de cedro" },
+            { id: 9, featuredRank: 10, file: "09 - Club De Nuit Intense Man 105Ml.png", dir: DIR_1, name: "Club De Nuit Intense Man 105Ml", brand: "Armaf", price: 82900, oldPrice: 94900, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Cítrico Amaderado", shortNotes: "Limón, piña, abedul ahumado, almizcle y ámbar gris", topNotes: "Limón, Piña, Bergamota, Grosellas negras", heartNotes: "Abedul ahumado, Jazmín, Rosa", baseNotes: "Almizcle, Ámbar gris, Pachulí, Vainilla" },
+            { id: 33, featuredRank: 11, soldOut: true, file: "33 - 9PM EDT 100ML.png", dir: DIR_3, name: "9PM EDT 100ML", brand: "Afnan", price: 66900, oldPrice: 78900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Dulce Vainilla", shortNotes: "Manzana, canela, lavanda silvestre, vainilla y ámbar", topNotes: "Manzana, Canela, Lavanda silvestre, Bergamota", heartNotes: "Flor de azahar del naranjo, Lirio de los valles", baseNotes: "Vainilla, Haba tonka, Ámbar, Pachulí" },
+            { id: 38, featuredRank: 12, file: "38 - Rayhaan Elixir.png", dir: DIR_3, name: "Rayhaan Elixir", brand: "Rayhaan", price: 68900, oldPrice: 82900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Ámbar Vainilla", shortNotes: "Menta, lavanda, miel, vainilla y haba tonka", topNotes: "Menta, Lavanda, Bergamota", heartNotes: "Miel, Canela, Benjuí", baseNotes: "Vainilla, Haba tonka, Ámbar" },
+            { id: 27, featuredRank: 13, file: "27 - His Confession.png", dir: DIR_3, name: "His Confession", brand: "Lattafa", price: 85900, oldPrice: 95900, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Amaderado Vainilla", shortNotes: "Canela, lavanda, iris, benjuí, vainilla e incienso", topNotes: "Canela, Lavanda, Mandarina", heartNotes: "Iris, Benjuí, Ciprés, Mahonial", baseNotes: "Vainilla, Haba tonka, Ámbar, Cedro, Incienso" },
+            { id: 16, featuredRank: 14, file: "16 - Vulcan Feu.png", dir: DIR_2, name: "Vulcan Feu", brand: "French Avenue", price: 111900, oldPrice: 129900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Frutal Especiado", shortNotes: "Mango, jengibre, limón, cedro y oud ahumado", topNotes: "Mango tropical, Jengibre, Limón, Ruibarbo", heartNotes: "Pimienta rosa, Jazmín, Violeta", baseNotes: "Haba tonka, Cedro, Ámbar gris, Musgo" },
+            { id: 20, featuredRank: 15, file: "20 - Yara Rosa.png", dir: DIR_2, name: "Yara Rosa", brand: "Lattafa", price: 68900, oldPrice: 80900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Dulce Tropical", shortNotes: "Orquídea, heliotropo, frutas tropicales y vainilla", topNotes: "Orquídea, Heliotropo, Mandarina", heartNotes: "Acorde gourmand, Frutas tropicales", baseNotes: "Vainilla, Almizcle, Sándalo" },
+            { id: 3, featuredRank: 16, file: "03 - Fakhar Rose de Lattafa.png", dir: DIR_1, name: "Fakhar Rose de Lattafa", brand: "Lattafa", price: 78900, oldPrice: 102999, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Floral Dulce", shortNotes: "Nardos, jazmín, azucena, granada y vainilla", topNotes: "Frutas, Azucena, Granada, Aldehídos", heartNotes: "Nardos, Jazmín, Gardenia, Madreselva", baseNotes: "Vainilla, Almizcle blanco, Ambroxan, Sándalo" },
+            { id: 8, featuredRank: 17, file: "08 - Odyssey Homme White.png", dir: DIR_1, name: "Odyssey Homme White", brand: "Armaf", price: 80900, oldPrice: 89900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Especiado", shortNotes: "Yuzu, pimienta rosa, hojas de violeta y ámbar", topNotes: "Yuzu, Pomelo, Pimienta rosa", heartNotes: "Notas marinas, Hojas de violeta", baseNotes: "Ámbar, Madera de gaiac, Ámbar gris" },
+            { id: 10, featuredRank: 18, file: "10 - 9AM Dive.png", dir: DIR_1, name: "9AM Dive", brand: "Afnan", price: 80900, oldPrice: 91900, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Acuático", shortNotes: "Menta, limón, manzana, incienso y sándalo", topNotes: "Limón, Menta, Grosellas negras, Pimienta rosa", heartNotes: "Manzana, Incienso, Cedro", baseNotes: "Jengibre, Sándalo, Pachulí, Jazmín" },
+            { id: 37, featuredRank: 19, topPick: 1, file: "37 - Dumont Nitro Red.png", dir: DIR_3, name: "Dumont Nitro Red", brand: "Dumont", price: 79900, oldPrice: 92900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Frutal", shortNotes: "Sandía fresca, cítricos, lavanda, ámbar y maderas", topNotes: "Sandía, Bergamota, Limón", heartNotes: "Lavanda, Cardamomo, Acorde marino", baseNotes: "Ámbar, Cedro, Almizcle" },
+            { id: 39, featuredRank: 20, topPick: 2, file: "39 - Odyssey Mandarin Sky.png", dir: DIR_3, name: "Odyssey Mandarin Sky", brand: "Armaf", price: 68900, oldPrice: 81900, gender: "Masculino", family: "Dulce/Gourmand", subFamily: "Cítrico Caramelo", shortNotes: "Mandarina jugosa, naranja, caramelo, haba tonka y ambroxan", topNotes: "Mandarina, Naranja, Azafrán, Salvia", heartNotes: "Caramelo, Haba tonka, Tagete", baseNotes: "Ambroxan, Vetiver, Cedro" },
+            { id: 34, featuredRank: 21, topPick: 3, file: "34 - The Kingdom 100ML.png", dir: DIR_3, name: "The Kingdom 100ML", brand: "Lattafa", price: 73900, oldPrice: 86900, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Aromático Vainilla", shortNotes: "Menta, lavanda, salvia, tabaco rubio y vainilla cálida", topNotes: "Menta fresca, Lavanda, Salvia", heartNotes: "Tabaco, Flor de azahar, Vainilla", baseNotes: "Haba tonka, Benjuí, Ámbar" },
+            { id: 1, featuredRank: 22, file: "01 - Tiramisu Caramel Zimaya.png", dir: DIR_1, name: "Tiramisu Caramel Zimaya", brand: "Zimaya", price: 80900, oldPrice: 92999, gender: "Unisex", family: "Dulce/Gourmand", subFamily: "Gourmand Dulce", shortNotes: "Caramelo tostado, miel, vainilla y café cremoso", topNotes: "Caramelo, Miel dorada", heartNotes: "Vainilla de Madagascar, Notas lácteas, Cumarina", baseNotes: "Almizcle blanco, Ámbar cálido" },
+            { id: 2, featuredRank: 23, file: "02 - Fakhar Platin.png", dir: DIR_1, name: "Fakhar Platin", brand: "Lattafa", price: 63900, oldPrice: 78999, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Aromático", shortNotes: "Bergamota, jengibre, lavanda metálica y cedro", topNotes: "Bergamota, Jengibre fresco, Manzana verde", heartNotes: "Lavanda, Salvia, Geranio", baseNotes: "Haba tonka, Madera de cedro, Vetiver" },
+            { id: 22, featuredRank: 24, file: "22 - Victoria EDP 100ML.png", dir: DIR_2, name: "Victoria EDP 100ML", brand: "Lattafa", price: 82900, oldPrice: 92900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Floral Gourmand", shortNotes: "Tarta de limón merengada, neroli y vainilla cremosa", topNotes: "Merengue de limón, Cítricos brillantes", heartNotes: "Neroli, Flores blancas", baseNotes: "Vainilla, Almizcle suave" },
+            { id: 14, featuredRank: 25, file: "14 - Yara Moi.png", dir: DIR_2, name: "Yara Moi", brand: "Lattafa", price: 70900, oldPrice: 82900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Dulce Cremoso", shortNotes: "Durazno, jazmín, caramelo, ámbar y sándalo", topNotes: "Jazmín, Durazno (Melocotón)", heartNotes: "Caramelo, Ámbar", baseNotes: "Pachulí, Sándalo" },
+            { id: 32, featuredRank: 26, file: "32 - Sabah Al Ward EDP 100 ML.png", dir: DIR_3, name: "Sabah Al Ward EDP 100 ML", brand: "Al Wataniah", price: 59900, oldPrice: 66900, gender: "Femenino", family: "Dulce/Gourmand", subFamily: "Floral Dulce", shortNotes: "Mandarina, cacao, flor de azahar, jazmín y vainilla", topNotes: "Pimienta rosa, Mandarina", heartNotes: "Vaina de cacao, Flor de azahar del naranjo, Jazmín sambac", baseNotes: "Vainilla, Haba tonka, Pachulí" },
+            { id: 18, featuredRank: 27, file: "18 - Maahir Legacy.png", dir: DIR_2, name: "Maahir Legacy", brand: "Lattafa", price: 66900, oldPrice: 78900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Cítrico", shortNotes: "Lima, menta, pomelo, lavanda y ambroxan", topNotes: "Lima, Menta, Pomelo, Lavanda, Piña", heartNotes: "Bayas de enebro, Romero, Geranio, Pimienta negra", baseNotes: "Ambroxan, Musgo de roble, Vetiver, Haba tonka" },
+            { id: 15, featuredRank: 28, file: "15 - Badee al Oud Sublime Lattafa.png", dir: DIR_2, name: "Badee al Oud Sublime Lattafa", brand: "Lattafa", price: 70900, oldPrice: 81900, gender: "Unisex", family: "Dulce/Gourmand", subFamily: "Frutal Dulce", shortNotes: "Manzana roja, lichi, rosa, ciruela y vainilla", topNotes: "Manzana, Lichi, Rosa", heartNotes: "Ciruela, Jazmín", baseNotes: "Musgo, Vainilla, Pachulí" },
+            { id: 19, featuredRank: 29, file: "19 - Odyssey Aqua.png", dir: DIR_2, name: "Odyssey Aqua", brand: "Armaf", price: 75990, oldPrice: 81900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Acuático", shortNotes: "Naranja, toronja, menta, lavanda y ambroxan", topNotes: "Naranja, Toronja (Pomelo), Artemisia", heartNotes: "Menta, Lavanda", baseNotes: "Ambroxan, Ciprés, Pachulí" },
+            { id: 7, featuredRank: 30, file: "07 - Odyssey Mega 100Ml.png", dir: DIR_1, name: "Odyssey Mega 100Ml", brand: "Armaf", price: 59900, oldPrice: 66900, gender: "Masculino", family: "Fresco/Acuático", subFamily: "Fresco Cítrico", shortNotes: "Naranja, jengibre, salvia, enebro y haba tonka", topNotes: "Naranja, Bergamota, Jengibre, Limón", heartNotes: "Salvia, Enebro, Geranio, Piña", baseNotes: "Haba tonka, Cedro, Vetiver, Almizcle" },
+            { id: 11, featuredRank: 31, file: "11 - Blue Sapphire.png", dir: DIR_1, name: "Blue Sapphire", brand: "Lattafa", price: 66900, oldPrice: 78900, gender: "Unisex", family: "Fresco/Acuático", subFamily: "Fresco Aromático", shortNotes: "Menta, limón, notas marinas, geranio y cedro", topNotes: "Limón, Menta, Manzana", heartNotes: "Notas marinas, Geranio, Salvia", baseNotes: "Cedro, Pachulí" },
+            { id: 24, featuredRank: 32, file: "24 - Musamam.png", dir: DIR_2, name: "Musamam", brand: "Lattafa", price: 78900, oldPrice: 88900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Amaderado Especiado", shortNotes: "Azafrán, mandarina, incienso, madera de akigala y cuero", topNotes: "Mandarina italiana, Lavanda, Azafrán", heartNotes: "Madera de ámbar, Cedro de Virginia, Geranio", baseNotes: "Madera de Akigala, Incienso, Ládano" },
+            { id: 25, featuredRank: 33, file: "25 - La Collection D'antiquités 1910 Lattafa.png", dir: DIR_2, name: "La Collection D'antiquités 1910 Lattafa", brand: "Lattafa", price: 94900, oldPrice: 105900, gender: "Unisex", family: "Amaderado/Especiado", subFamily: "Frutal Amaderado", shortNotes: "Manzana, rosa, davana, haba tonka y pachulí vintage", topNotes: "Manzana, Rosa, Davana", heartNotes: "Osmanto, Cedro", baseNotes: "Haba tonka, Vainilla, Pachulí" },
+            { id: 21, featuredRank: 34, file: "21 - Panther Edp Maison Alhambra.png", dir: DIR_2, name: "Panther Edp Maison Alhambra", brand: "Maison Alhambra", price: 53999, oldPrice: 68999, gender: "Masculino", family: "Amaderado/Especiado", subFamily: "Amaderado Aromático", shortNotes: "Lavanda, cítricos, humo terroso, pachulí y vainilla", topNotes: "Lavanda, Cáscara de limón, Limón de Amalfi", heartNotes: "Lavanda, Humo, Notas terrosas, Manzana", baseNotes: "Vainilla, Lavanda, Vetiver" }
         ];
+
+        const allBtn = document.getElementById('allFilterBtn');
+        if (allBtn) allBtn.textContent = `TODOS [${PRODUCTS.length}]`;
 
         let currentFilter = 'all';
         let searchQuery = '';
@@ -697,19 +716,36 @@
             return Math.round(((oldPrice - price) / oldPrice) * 100);
         }
 
-        function getCandidatePaths(perfume) {
-            if (CUSTOM_PHOTOS[perfume.id]) return [CUSTOM_PHOTOS[perfume.id]];
-            const f = perfume.file;
-            const d = perfume.dir || '';
+        function buildPathsForFile(f, dir = '') {
+            if (!f) return [];
+            if (f.startsWith('data:') || f.startsWith('http://') || f.startsWith('https://')) return [f];
             const rawList = [
                 f,
-                d + f,
+                dir + f,
                 DIR_1 + f,
                 DIR_2 + f,
                 DIR_3 + f,
                 f.replace(/'/g, "%27")
             ];
             return [...new Set(rawList)].map(p => encodeURI(p).replace(/%2527/g, '%27'));
+        }
+
+        function getProductSlides(perfume) {
+            const custom = CUSTOM_PHOTOS[perfume.id];
+            if (Array.isArray(custom)) {
+                const valid = custom.filter(Boolean);
+                if (valid.length > 0) return valid.map(src => buildPathsForFile(src, perfume.dir));
+            } else if (typeof custom === 'string' && custom) {
+                return [buildPathsForFile(custom, perfume.dir)];
+            }
+
+            const slides = [buildPathsForFile(perfume.file, perfume.dir)];
+            if (Array.isArray(perfume.extraFiles)) {
+                perfume.extraFiles.forEach(ef => {
+                    if (ef) slides.push(buildPathsForFile(ef, perfume.dir));
+                });
+            }
+            return slides;
         }
 
         function handleImgError(imgEl) {
@@ -719,30 +755,94 @@
                 imgEl.dataset.idx = String(nextIdx);
                 imgEl.src = candidates[nextIdx];
             } else {
+                const slideIdx = Number(imgEl.dataset.slide || '0');
+                const productId = Number(imgEl.dataset.pid || '0');
+                if (slideIdx > 0 && productId) {
+                    const box = imgEl.closest('.photo-gallery-box');
+                    if (box) {
+                        box.querySelectorAll('.gallery-nav').forEach(el => el.remove());
+                    }
+                    setProductSlide(productId, 0);
+                    return;
+                }
                 imgEl.style.display = 'none';
                 if (imgEl.nextElementSibling) imgEl.nextElementSibling.classList.remove('hidden');
             }
         }
 
-        function renderPhotoBox(perfume, sizeClass = 'h-52') {
-            const candidates = getCandidatePaths(perfume);
+        function setProductSlide(productId, targetIdx) {
+            const p = PRODUCTS.find(x => x.id === productId);
+            if (!p) return;
+            const slides = getProductSlides(p);
+            if (!slides.length) return;
+            const safeIdx = ((targetIdx % slides.length) + slides.length) % slides.length;
+            activeSlideIndex[productId] = safeIdx;
+
+            document.querySelectorAll(`.product-img-${productId}`).forEach(img => {
+                const candidates = slides[safeIdx];
+                img.style.display = '';
+                if (img.nextElementSibling) img.nextElementSibling.classList.add('hidden');
+                img.dataset.candidates = JSON.stringify(candidates);
+                img.dataset.idx = '0';
+                img.dataset.slide = String(safeIdx);
+                img.src = candidates[0] || '';
+            });
+
+            document.querySelectorAll(`.gallery-dot-${productId}`).forEach(dot => {
+                const isCurrent = Number(dot.dataset.dot) === safeIdx;
+                dot.classList.toggle('bg-black', isCurrent);
+                dot.classList.toggle('w-4', isCurrent);
+                dot.classList.toggle('bg-zinc-400', !isCurrent);
+                dot.classList.toggle('w-1.5', !isCurrent);
+            });
+        }
+
+        function cycleProductPhoto(event, productId, delta) {
+            if (event) event.stopPropagation();
+            const current = activeSlideIndex[productId] || 0;
+            setProductSlide(productId, current + delta);
+        }
+
+        function renderPhotoBox(perfume, sizeClass = 'h-52', allowClickAdvance = true) {
+            const slides = getProductSlides(perfume);
+            const currentIdx = Math.min(activeSlideIndex[perfume.id] || 0, slides.length - 1);
+            const candidates = slides[currentIdx] || [];
             const firstSrc = candidates[0] || '';
             const encodedCandidates = JSON.stringify(candidates).replace(/"/g, '&quot;');
             const soldOutImgClass = perfume.soldOut ? 'opacity-45 grayscale' : 'group-hover:scale-105';
+            const hasMultiple = slides.length > 1;
+            const clickAttr = hasMultiple && allowClickAdvance ? `onclick="cycleProductPhoto(event, ${perfume.id}, 1)" title="Clic para ver otra foto"` : '';
+
             return `
-                <div class="relative ${sizeClass} bg-white p-4 flex items-center justify-center overflow-hidden">
+                <div ${clickAttr} class="photo-gallery-box relative ${sizeClass} bg-white p-4 flex items-center justify-center overflow-hidden ${hasMultiple ? 'cursor-pointer' : ''}">
                     <img
                         src="${firstSrc}"
                         data-candidates="${encodedCandidates}"
                         data-idx="0"
+                        data-slide="${currentIdx}"
+                        data-pid="${perfume.id}"
                         alt="${perfume.name}"
                         onerror="handleImgError(this)"
-                        class="product-studio-img transition-transform duration-300 ${soldOutImgClass}"
+                        class="product-img-${perfume.id} product-studio-img transition-transform duration-300 ${soldOutImgClass}"
                     >
                     <div class="hidden flex-col items-center justify-center text-zinc-500 text-center px-2">
                         <i class="fa-solid fa-bottle-droplet text-2xl mb-1.5 text-zinc-400"></i>
                         <span class="font-mono text-[11px] font-bold text-zinc-700">${perfume.brand}</span>
                     </div>
+
+                    ${hasMultiple ? `
+                        <button type="button" onclick="cycleProductPhoto(event, ${perfume.id}, -1)" aria-label="Foto anterior" class="gallery-nav absolute left-1.5 top-1/2 -translate-y-1/2 w-6 h-6 bg-black/75 hover:bg-black text-white flex items-center justify-center text-[10px] transition-all">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button type="button" onclick="cycleProductPhoto(event, ${perfume.id}, 1)" aria-label="Foto siguiente" class="gallery-nav absolute right-1.5 top-1/2 -translate-y-1/2 w-6 h-6 bg-black/75 hover:bg-black text-white flex items-center justify-center text-[10px] transition-all">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                        <div class="gallery-nav absolute bottom-2 left-1/2 -translate-x-1/2 flex items-center gap-1 bg-white/85 px-2 py-1 border border-zinc-300">
+                            ${slides.map((_, i) => `
+                                <button type="button" onclick="event.stopPropagation(); setProductSlide(${perfume.id}, ${i})" data-dot="${i}" class="gallery-dot-${perfume.id} h-1.5 transition-all ${i === currentIdx ? 'bg-black w-4' : 'bg-zinc-400 w-1.5'}"></button>
+                            `).join('')}
+                        </div>
+                    ` : ''}
                 </div>
             `;
         }
@@ -841,17 +941,17 @@
                 <article class="group bg-surface border ${isSoldOut ? 'border-zinc-900 opacity-85' : 'border-zinc-800 hover:border-white'} flex flex-col justify-between transition-all">
                     <div>
                         <div class="relative">
-                            ${renderPhotoBox(p, 'h-52')}
+                            ${renderPhotoBox(p, 'h-52', true)}
                             ${isSoldOut ? `
-                                <div class="absolute top-2.5 left-2.5 flex items-center gap-1">
+                                <div class="absolute top-2.5 left-2.5 flex items-center gap-1 pointer-events-none">
                                     <span class="bg-zinc-900 text-zinc-300 border border-zinc-700 font-mono text-[10px] font-black px-2 py-0.5 uppercase">AGOTADO</span>
                                 </div>
                             ` : (disc > 0 ? `
-                                <div class="absolute top-2.5 left-2.5 flex items-center gap-1">
+                                <div class="absolute top-2.5 left-2.5 flex items-center gap-1 pointer-events-none">
                                     <span class="bg-black text-white font-mono text-[10px] font-black px-2 py-0.5">-${disc}%</span>
                                 </div>
                             ` : '')}
-                            <button onclick="openPhotoEdit(${p.id})" title="Editar foto" class="absolute top-2.5 right-2.5 w-7 h-7 bg-black/80 hover:bg-black text-white border border-zinc-700 flex items-center justify-center text-[11px] transition-all">
+                            <button onclick="openPhotoEdit(${p.id})" title="Editar o agregar 2da foto" class="absolute top-2.5 right-2.5 w-7 h-7 bg-black/80 hover:bg-black text-white border border-zinc-700 flex items-center justify-center text-[11px] transition-all">
                                 <i class="fa-solid fa-camera"></i>
                             </button>
                             ${isSoldOut ? `
@@ -969,7 +1069,7 @@
 
             document.getElementById('quickViewContent').innerHTML = `
                 <div class="md:col-span-5 bg-void p-5 flex flex-col justify-center border-b md:border-b-0 md:border-r border-zinc-800">
-                    ${renderPhotoBox(p, 'h-60')}
+                    ${renderPhotoBox(p, 'h-60', true)}
                 </div>
                 <div class="md:col-span-7 p-6 flex flex-col justify-between">
                     <div>
@@ -1097,7 +1197,7 @@
                 const lineSavings = p.oldPrice && p.oldPrice > p.price ? (p.oldPrice - p.price) * item.qty : 0;
                 subtotal += lineTotal;
                 catalogSavings += lineSavings;
-                const imgSrc = getCandidatePaths(p)[0] || '';
+                const imgSrc = (getProductSlides(p)[0] || [])[0] || '';
 
                 return `
                     <div class="flex items-center gap-3 bg-void border border-zinc-800 p-3">
@@ -1209,14 +1309,57 @@
             showToast('CONFIGURACIÓN GUARDADA');
         }
 
+        function selectPhotoSlot(slot) {
+            editingSlot = slot;
+            const btn0 = document.getElementById('slotBtn0');
+            const btn1 = document.getElementById('slotBtn1');
+            [btn0, btn1].forEach((btn, idx) => {
+                const active = idx === slot;
+                btn.classList.toggle('bg-white', active);
+                btn.classList.toggle('text-black', active);
+                btn.classList.toggle('font-black', active);
+                btn.classList.toggle('bg-void', !active);
+                btn.classList.toggle('text-zinc-400', !active);
+                btn.classList.toggle('font-bold', !active);
+                btn.classList.toggle('border', !active);
+                btn.classList.toggle('border-zinc-800', !active);
+            });
+
+            const val = pendingSlots[slot] || '';
+            document.getElementById('photoUrlInput').value = val.startsWith('http') ? val : '';
+            const preview = document.getElementById('photoEditPreview');
+            const emptyBadge = document.getElementById('photoEditEmptyBadge');
+
+            if (val) {
+                preview.src = buildPathsForFile(val, '')[0] || val;
+                preview.classList.remove('hidden');
+                emptyBadge.classList.add('hidden');
+            } else {
+                preview.src = '';
+                preview.classList.add('hidden');
+                emptyBadge.classList.remove('hidden');
+            }
+        }
+
         function openPhotoEdit(id) {
             const p = PRODUCTS.find(x => x.id === id);
             if (!p) return;
             editingProductId = id;
-            pendingPhotoData = CUSTOM_PHOTOS[id] || '';
+            const existing = CUSTOM_PHOTOS[id];
+            if (Array.isArray(existing)) {
+                pendingSlots = [existing[0] || '', existing[1] || ''];
+            } else if (typeof existing === 'string' && existing) {
+                pendingSlots = [existing, ''];
+            } else {
+                const defaultSlides = getProductSlides(p);
+                pendingSlots = [
+                    (defaultSlides[0] || [])[0] || '',
+                    (defaultSlides[1] || [])[0] || ''
+                ];
+            }
+
             document.getElementById('photoEditSubtitle').textContent = `${p.name}`;
-            document.getElementById('photoUrlInput').value = CUSTOM_PHOTOS[id] && CUSTOM_PHOTOS[id].startsWith('http') ? CUSTOM_PHOTOS[id] : '';
-            document.getElementById('photoEditPreview').src = getCandidatePaths(p)[0] || '';
+            selectPhotoSlot(0);
             const modal = document.getElementById('photoEditModal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1224,7 +1367,7 @@
 
         function closePhotoEditModal() {
             editingProductId = null;
-            pendingPhotoData = '';
+            pendingSlots = ['', ''];
             const modal = document.getElementById('photoEditModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -1235,38 +1378,48 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = ev => {
-                pendingPhotoData = ev.target.result;
-                document.getElementById('photoEditPreview').src = pendingPhotoData;
+                pendingSlots[editingSlot] = ev.target.result;
+                selectPhotoSlot(editingSlot);
             };
             reader.readAsDataURL(file);
         }
 
         function previewPhotoUrl(url) {
-            pendingPhotoData = url.trim();
-            if (pendingPhotoData) document.getElementById('photoEditPreview').src = pendingPhotoData;
+            pendingSlots[editingSlot] = url.trim();
+            selectPhotoSlot(editingSlot);
         }
 
         function saveCustomPhoto() {
             if (!editingProductId) return;
-            if (pendingPhotoData) {
-                CUSTOM_PHOTOS[editingProductId] = pendingPhotoData;
-                localStorage.setItem('mrimportado23_custom_photos', JSON.stringify(CUSTOM_PHOTOS));
-                renderFeatured();
-                renderCatalog();
-                updateCartUI();
-                showToast('FOTO ACTUALIZADA');
+            const cleaned = pendingSlots.map(s => s.trim()).filter(Boolean);
+            if (cleaned.length > 0) {
+                CUSTOM_PHOTOS[editingProductId] = cleaned;
+            } else {
+                delete CUSTOM_PHOTOS[editingProductId];
             }
+            localStorage.setItem('mrimportado23_custom_photos', JSON.stringify(CUSTOM_PHOTOS));
+            activeSlideIndex[editingProductId] = 0;
+            renderFeatured();
+            renderCatalog();
+            updateCartUI();
+            showToast('FOTOS ACTUALIZADAS');
             closePhotoEditModal();
         }
 
         function resetCustomPhoto() {
             if (!editingProductId) return;
+            if (editingSlot === 1) {
+                pendingSlots[1] = '';
+                selectPhotoSlot(1);
+                return;
+            }
             delete CUSTOM_PHOTOS[editingProductId];
             localStorage.setItem('mrimportado23_custom_photos', JSON.stringify(CUSTOM_PHOTOS));
+            activeSlideIndex[editingProductId] = 0;
             renderFeatured();
             renderCatalog();
             updateCartUI();
-            showToast('FOTO RESTAURADA');
+            showToast('FOTOS RESTAURADAS');
             closePhotoEditModal();
         }
 
